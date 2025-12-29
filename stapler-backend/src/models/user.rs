@@ -6,21 +6,18 @@ use validator_derive::Validate;
 pub struct CreateUserRequest {
     #[validate(length(min = 3, max = 50))]
     pub username: String,
-    #[validate(length(min = 8))]
+    #[validate(length(min = 8, max = 30))]
     pub password: String,
 }
 
-#[derive(Serialize)]
-#[derive(Debug)]
-#[derive(FromRow)]
+#[derive(Serialize, Debug, FromRow)]
 pub struct User {
     pub username: String,
     pub password_hash: String,
     pub is_mentor: bool,
 }
 
-#[derive(Serialize)]
-#[derive(Debug)]
+#[derive(Serialize, Debug)]
 pub struct CreateUserResponse {
     pub username: String,
     pub is_mentor: bool,
