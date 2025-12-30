@@ -5,12 +5,11 @@ use crate::models::user::CreateUserResponse;
 use crate::models::user::User;
 use crate::models::user::CreateUserRequest;
 use crate::db::{repositories::user_repository::UserRepository};
-use axum::Json;
 
 pub struct UserService;
 
 impl UserService {
-    pub async fn create_user(pool: &PgPool, Json(payload): Json<CreateUserRequest>) -> Result<CreateUserResponse, ApiError> {
+    pub async fn create_user(pool: &PgPool, payload: CreateUserRequest) -> Result<CreateUserResponse, ApiError> {
         // encrypt password
         let password_encrypted = BASE64_STANDARD.encode(payload.password);
         // push to db
