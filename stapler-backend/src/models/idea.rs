@@ -27,6 +27,7 @@ pub struct Idea {
     pub tags: Vec<String>,
     pub state: IdeaState,
     pub linked_project_id: Option<i32>,
+    pub user_id: String,
 }
 
 #[derive(Serialize, Debug)]
@@ -36,6 +37,7 @@ pub struct CreateIdeaResponse {
     pub description: String,
     pub tags: Vec<String>,
     pub state: IdeaState,
+    pub user_id: String,
 }
 
 impl From<Idea> for CreateIdeaResponse {
@@ -46,6 +48,7 @@ impl From<Idea> for CreateIdeaResponse {
             description: idea.description,
             tags: idea.tags,
             state: idea.state,
+            user_id: idea.user_id,
         }
     }
 }

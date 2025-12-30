@@ -1,3 +1,4 @@
+use axum::Extension;
 use sqlx::PgPool;
 use crate::errors::ApiError;
 use crate::models::project::{CreateProjectRequest, CreateProjectResponse};
@@ -7,10 +8,12 @@ pub struct ProjectService;
 impl ProjectService {
     pub async fn create_project(
         pool: &PgPool,
+        user_id: String,
         payload: CreateProjectRequest,
     ) -> Result<CreateProjectResponse, ApiError> {
         let project = ProjectRepository::create(
             pool,
+            user_id,
             payload.project_name,
             payload.repo_link,
             payload.description,

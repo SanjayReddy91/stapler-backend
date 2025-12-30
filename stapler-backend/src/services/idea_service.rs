@@ -7,10 +7,12 @@ pub struct IdeaService;
 impl IdeaService {
     pub async fn create_idea(
         pool: &PgPool,
+        user_id: String,
         payload: CreateIdeaRequest,
     ) -> Result<CreateIdeaResponse, ApiError> {
         let idea = IdeaRepository::create(
             pool,
+            user_id,
             payload.summary,
             payload.description,
             payload.tags,

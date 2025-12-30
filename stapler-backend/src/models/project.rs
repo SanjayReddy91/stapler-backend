@@ -21,6 +21,7 @@ pub struct Project {
     pub repo_link: String,
     pub description: String,
     pub tags: Vec<String>,
+    pub user_id: String,
 }
 
 #[derive(Serialize, Debug)]
@@ -30,6 +31,7 @@ pub struct CreateProjectResponse {
     pub repo_link: String,
     pub description: String,
     pub tags: Vec<String>,
+    pub user_id: String,
 }
 
 impl From<Project> for CreateProjectResponse {
@@ -40,6 +42,7 @@ impl From<Project> for CreateProjectResponse {
             repo_link: project.repo_link,
             description: project.description,
             tags: project.tags,
+            user_id: project.user_id,
         }
     }
 }
