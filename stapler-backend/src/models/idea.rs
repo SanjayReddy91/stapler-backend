@@ -21,18 +21,18 @@ pub enum IdeaState {
 
 #[derive(Serialize, Debug, FromRow)]
 pub struct Idea {
-    pub id: i32,
+    pub idea_id: String,
     pub summary: String,
     pub description: String,
     pub tags: Vec<String>,
     pub state: IdeaState,
-    pub linked_project_id: Option<i32>,
+    pub linked_project_id: Option<String>,
     pub user_id: String,
 }
 
 #[derive(Serialize, Debug)]
 pub struct CreateIdeaResponse {
-    pub id: i32,
+    pub idea_id: String,
     pub summary: String,
     pub description: String,
     pub tags: Vec<String>,
@@ -43,7 +43,7 @@ pub struct CreateIdeaResponse {
 impl From<Idea> for CreateIdeaResponse {
     fn from(idea: Idea) -> Self {
         CreateIdeaResponse {
-            id: idea.id,
+            idea_id: idea.idea_id,
             summary: idea.summary,
             description: idea.description,
             tags: idea.tags,
@@ -51,4 +51,15 @@ impl From<Idea> for CreateIdeaResponse {
             user_id: idea.user_id,
         }
     }
+}
+
+#[derive(Serialize, Debug)]
+pub struct GetIdeaResponse {
+    pub idea_id: String,
+    pub summary: String,
+    pub description: String,
+    pub tags: Vec<String>,
+    pub state: IdeaState,
+    pub linked_project_id: Option<String>,
+    pub user_id: String,
 }

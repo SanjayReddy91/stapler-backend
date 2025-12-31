@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS users (
 );
 
 CREATE TABLE IF NOT EXISTS ideas (
-    id SERIAL PRIMARY KEY,
+    idea_id VARCHAR(255) PRIMARY KEY,
     summary TEXT NOT NULL,
     description TEXT NOT NULL,
     tags TEXT[] NOT NULL,
@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS ideas (
 );
 
 CREATE TABLE IF NOT EXISTS projects (
-    id SERIAL PRIMARY KEY,
+    project_id VARCHAR(255) PRIMARY KEY,
     project_name VARCHAR(255) NOT NULL,
     repo_link VARCHAR(255) NOT NULL,
     description TEXT,

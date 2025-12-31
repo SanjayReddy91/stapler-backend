@@ -10,7 +10,7 @@ use chrono::{Utc, Duration};
 use jsonwebtoken::{encode, decode, Header, Validation, EncodingKey, DecodingKey};
 use crate::models::user::{CreateUserRequest, LoginUserRequest};
 use crate::db::{repositories::user_repository::UserRepository};
-use crate::utils::uuid_generator::uuid_generator;
+use crate::utils::id_generator::{generate_id, EntityType};
 
 pub struct UserService;
 
@@ -33,7 +33,7 @@ impl UserService {
         }
 
         // User ID generation
-        let user_id = uuid_generator(payload.username.clone().as_str());
+        let user_id = generate_id(EntityType::User, payload.username.clone().as_str());
         
         // push to db
         let user: User = UserRepository::create(pool, 

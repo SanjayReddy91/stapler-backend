@@ -16,7 +16,7 @@ pub struct CreateProjectRequest {
 
 #[derive(Serialize, Debug, FromRow)]
 pub struct Project {
-    pub id: i32,
+    pub project_id: String,
     pub project_name: String,
     pub repo_link: String,
     pub description: String,
@@ -26,7 +26,7 @@ pub struct Project {
 
 #[derive(Serialize, Debug)]
 pub struct CreateProjectResponse {
-    pub id: i32,
+    pub project_id: String,
     pub project_name: String,
     pub repo_link: String,
     pub description: String,
@@ -37,7 +37,7 @@ pub struct CreateProjectResponse {
 impl From<Project> for CreateProjectResponse {
     fn from(project: Project) -> Self {
         CreateProjectResponse {
-            id: project.id,
+            project_id: project.project_id,
             project_name: project.project_name,
             repo_link: project.repo_link,
             description: project.description,
@@ -45,4 +45,14 @@ impl From<Project> for CreateProjectResponse {
             user_id: project.user_id,
         }
     }
+}
+
+#[derive(Serialize, Debug)]
+pub struct GetProjectResponse {
+    pub project_id: String,
+    pub project_name: String,
+    pub repo_link: String,
+    pub description: String,
+    pub tags: Vec<String>,
+    pub user_id: String,
 }

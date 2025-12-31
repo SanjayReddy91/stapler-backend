@@ -1,1 +1,1 @@
-pub mod uuid_generator;
+pub mod id_generator;
