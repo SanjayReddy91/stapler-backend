@@ -23,7 +23,9 @@ impl ProjectService {
             payload.tags,
         )
         .await
-        .map_err(|e| ApiError::DatabaseError(e.to_string()))?;     
+        .map_err(|e| {
+                tracing::error!("Database error: {}", e);
+                ApiError::InternalServerError})?;     
         
         tracing::info!("Project created with {} and stored in database:", project.project_id);
         Ok(project.into())
@@ -35,7 +37,9 @@ impl ProjectService {
     ) -> Result<GetProjectResponse, ApiError> {
         let project = ProjectRepository::find_by_project_id(pool, project_id)
             .await
-            .map_err(|e| ApiError::DatabaseError(e.to_string()))?
+            .map_err(|e| {
+                tracing::error!("Database error: {}", e);
+                ApiError::InternalServerError})?
             .ok_or_else(|| ApiError::NotFound(format!("Project with id {} not found", project_id)))?;
 
         Ok(GetProjectResponse { project_id: project.project_id, 
@@ -56,7 +60,9 @@ impl ProjectService {
     ) -> Result<ListProjectsResponse, ApiError> {
         let projects = ProjectRepository::get_projects_page(pool, limit, cursor_created_at, cursor_project_id)
             .await
-            .map_err(|e| ApiError::DatabaseError(e.to_string()))?;
+            .map_err(|e| {
+                tracing::error!("Database error: {}", e);
+                ApiError::InternalServerError})?;
 
         Ok(ListProjectsResponse { projects })
     }

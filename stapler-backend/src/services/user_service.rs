@@ -25,10 +25,14 @@ impl UserService {
     pub async fn create_user(pool: &PgPool, payload: CreateUserRequest) -> Result<CreateUserResponse, ApiError> {
         // encrypt password
         let password_encrypted = hash(&payload.password, DEFAULT_COST)
-            .map_err(|e| ApiError::InternalServerError(format!("Password hashing failed: {}", e)))?;
+            .map_err(|e| {
+                tracing::error!("Password hashing failed: {}", e);
+                ApiError::InternalServerError})?;
 
         // Check if user already exists
-        if let Some(_) = UserRepository::find_by_username(pool, &payload.username).await.map_err(|e| ApiError::DatabaseError(e.to_string()))? {
+        if let Some(_) = UserRepository::find_by_username(pool, &payload.username).await.map_err(|e| {
+            tracing::error!("Database error: {}", e);
+            ApiError::InternalServerError})? {
             return Err(ApiError::BadRequest(format!("Username {} is already taken", payload.username)));
         }
 
@@ -42,7 +46,9 @@ impl UserService {
             password_encrypted.clone(), 
             false)
             .await
-            .map_err(|e| ApiError::DatabaseError(e.to_string()))?;
+            .map_err(|e| {
+                tracing::error!("Database error: {}", e);
+                ApiError::InternalServerError})?;
 
         tracing::info!("User {} created and stored in database with password: {}", payload.username, password_encrypted);
         Ok(user.into())
@@ -52,12 +58,16 @@ impl UserService {
         // Fetch user by username
         let user = UserRepository::find_by_username(pool, payload.username.as_str())
             .await
-            .map_err(|e| ApiError::DatabaseError(e.to_string()))?
+            .map_err(|e| {
+                tracing::error!("Database error: {}", e);
+                ApiError::InternalServerError})?
             .ok_or_else(|| ApiError::Unauthorized("Invalid username or password".to_string()))?;
 
         // Verify password
         let is_password_valid = verify(&payload.password, &user.password_hash)
-            .map_err(|e| ApiError::InternalServerError(format!("Password verification failed: {}", e)))?;
+            .map_err(|e| {
+                tracing::error!("Password verification failed: {}", e);
+                ApiError::InternalServerError})?;
 
         if !is_password_valid {
             return Err(ApiError::Unauthorized("Invalid username or password".to_string()));
@@ -72,7 +82,9 @@ impl UserService {
     pub async fn get_user(pool: &PgPool, user_id: &str) -> Result<GetUserResponse, ApiError> {
         let user = UserRepository::find_by_user_id(pool, user_id)
             .await
-            .map_err(|e| ApiError::DatabaseError(e.to_string()))?
+            .map_err(|e| {
+                tracing::error!("Database error: {}", e);
+                ApiError::InternalServerError})?
             .ok_or_else(|| ApiError::NotFound(format!("User with ID {} not found", user_id)))?;
         Ok(GetUserResponse { user_id: user.user_id, username: user.username, is_mentor: user.is_mentor })
     }
@@ -94,7 +106,9 @@ impl UserService {
             &claims,
             &EncodingKey::from_secret(secret.as_bytes()),
         )
-        .map_err(|e| ApiError::InternalServerError(format!("Token generation failed: {}", e)))
+        .map_err(|e| {
+            tracing::error!("Token generation failed: {}", e);
+            ApiError::InternalServerError})
     }
 
     pub fn verify_token(token: &str) -> Result<Claims, ApiError> {

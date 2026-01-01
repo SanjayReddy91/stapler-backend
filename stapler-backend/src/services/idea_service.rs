@@ -3,7 +3,6 @@ use crate::errors::ApiError;
 use crate::models::idea::{CreateIdeaRequest, CreateIdeaResponse, GetIdeaResponse, ListIdeasResponse};
 use crate::db::{repositories::idea_repository::IdeaRepository};
 use crate::utils::id_generator::{generate_id, EntityType};
-use chrono::{DateTime, Utc};
 
 pub struct IdeaService;
 impl IdeaService {
@@ -22,7 +21,10 @@ impl IdeaService {
             payload.tags,
         )
         .await
-        .map_err(|e| ApiError::DatabaseError(e.to_string()))?;
+        .map_err(|e| {
+            tracing::error!("Database error: {}", e);
+            ApiError::InternalServerError
+        })?;
 
         tracing::info!("Idea created with {} and stored in database:", idea.idea_id);
         Ok(idea.into())
@@ -34,7 +36,8 @@ impl IdeaService {
     ) -> Result<GetIdeaResponse, ApiError> {
         let idea = IdeaRepository::find_by_idea_id(pool, idea_id)
             .await
-            .map_err(|e| ApiError::DatabaseError(e.to_string()))?
+            .map_err(|e| {tracing::error!("Database error: {}", e);
+            ApiError::InternalServerError})?
             .ok_or_else(|| ApiError::NotFound(format!("Idea with id {} not found", idea_id)))?;
 
         Ok(GetIdeaResponse { idea_id: idea.idea_id, 
@@ -56,7 +59,8 @@ impl IdeaService {
     ) -> Result<ListIdeasResponse, ApiError> {
         let ideas = IdeaRepository::get_ideas_page(pool, limit, cursor_created_at, cursor_idea_id)
             .await
-            .map_err(|e| ApiError::DatabaseError(e.to_string()))?;
+            .map_err(|e| {tracing::error!("Database error: {}", e);
+            ApiError::InternalServerError})?;
 
         Ok(ListIdeasResponse { ideas })
     }
