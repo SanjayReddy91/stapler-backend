@@ -1,8 +1,9 @@
 use sqlx::PgPool;
 use crate::errors::ApiError;
-use crate::models::idea::{CreateIdeaRequest, CreateIdeaResponse, GetIdeaResponse};
+use crate::models::idea::{CreateIdeaRequest, CreateIdeaResponse, GetIdeaResponse, ListIdeasResponse};
 use crate::db::{repositories::idea_repository::IdeaRepository};
 use crate::utils::id_generator::{generate_id, EntityType};
+use chrono::{DateTime, Utc};
 
 pub struct IdeaService;
 impl IdeaService {
@@ -36,6 +37,27 @@ impl IdeaService {
             .map_err(|e| ApiError::DatabaseError(e.to_string()))?
             .ok_or_else(|| ApiError::NotFound(format!("Idea with id {} not found", idea_id)))?;
 
-        Ok(GetIdeaResponse { idea_id: idea.idea_id, summary: idea.summary, description: idea.description, tags: idea.tags, state: idea.state, linked_project_id: idea.linked_project_id, user_id: idea.user_id })
+        Ok(GetIdeaResponse { idea_id: idea.idea_id, 
+            summary: idea.summary, 
+            description: idea.description, 
+            tags: idea.tags, 
+            state: idea.state, 
+            linked_project_id: idea.linked_project_id, 
+            user_id: idea.user_id ,
+            created_at: idea.created_at,
+            updated_at: idea.updated_at })
+    }
+
+    pub async fn get_ideas_page(
+        pool: &PgPool,
+        limit: i64,
+        cursor_created_at: Option<chrono::DateTime<chrono::Utc>>,
+        cursor_idea_id: Option<String>,
+    ) -> Result<ListIdeasResponse, ApiError> {
+        let ideas = IdeaRepository::get_ideas_page(pool, limit, cursor_created_at, cursor_idea_id)
+            .await
+            .map_err(|e| ApiError::DatabaseError(e.to_string()))?;
+
+        Ok(ListIdeasResponse { ideas })
     }
 }

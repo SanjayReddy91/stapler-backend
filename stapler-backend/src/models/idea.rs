@@ -1,6 +1,7 @@
 use serde::{Deserialize, Serialize};
 use sqlx::prelude::FromRow;
 use validator_derive::Validate;
+use chrono::{DateTime, Utc};
 
 #[derive(Debug, Deserialize, Validate)]
 pub struct CreateIdeaRequest {
@@ -28,6 +29,8 @@ pub struct Idea {
     pub state: IdeaState,
     pub linked_project_id: Option<String>,
     pub user_id: String,
+    pub created_at: DateTime<Utc>,
+    pub updated_at: DateTime<Utc>,
 }
 
 #[derive(Serialize, Debug)]
@@ -62,4 +65,28 @@ pub struct GetIdeaResponse {
     pub state: IdeaState,
     pub linked_project_id: Option<String>,
     pub user_id: String,
+    pub created_at: DateTime<Utc>,
+    pub updated_at: DateTime<Utc>,
+}
+
+#[derive(Serialize, Debug, FromRow)]
+pub struct IdeaSummary {
+    pub idea_id: String,
+    pub summary: String,
+    pub tags: Vec<String>,
+    pub state: IdeaState,
+    pub created_at: DateTime<Utc>,
+}
+
+#[derive(Debug, Deserialize, Validate)]
+pub struct ListIdeasRequest {
+    #[validate(range(min = 10, max = 100))]
+    pub limit: i64,
+    pub cursor_created_at: Option<DateTime<Utc>>,
+    pub cursor_idea_id: Option<String>,
+}
+
+#[derive(Serialize, Debug)]
+pub struct ListIdeasResponse {
+    pub ideas: Vec<IdeaSummary>,
 }

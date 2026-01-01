@@ -5,7 +5,7 @@ use crate::errors::ApiError;
 use crate::routes::AppState;
 use crate::services::idea_service::IdeaService;
 
-use crate::models::{common::ApiResponse, idea::{CreateIdeaResponse, CreateIdeaRequest, GetIdeaResponse}};
+use crate::models::{common::ApiResponse, idea::{CreateIdeaResponse, CreateIdeaRequest, GetIdeaResponse, ListIdeasRequest, ListIdeasResponse}};
 
 pub async fn create_idea(State(state): State<AppState>, Extension(user_id): Extension<String>, Json(payload): Json<CreateIdeaRequest>) -> Result<Json<ApiResponse<CreateIdeaResponse>>, ApiError> {
     tracing::info!("creating idea from create_idea...");
@@ -27,4 +27,20 @@ pub async fn get_idea(State(state): State<AppState>, Path(idea_id): Path<String>
     let idea = IdeaService::get_idea(&state.pool, &idea_id).await?;
 
     Ok(Json(ApiResponse::success(idea)))
+}
+
+pub async fn list_ideas(State(state): State<AppState>, Json(payload): Json<ListIdeasRequest>) -> Result<Json<ApiResponse<ListIdeasResponse>>, ApiError> {
+    tracing::info!("listing ideas from list_ideas...");
+    payload.validate().map_err(|e| ApiError::ValidationError(e.to_string()))?;
+
+    let ideas_page = IdeaService::get_ideas_page(
+        &state.pool,
+        payload.limit,
+        payload.cursor_created_at,
+        payload.cursor_idea_id,
+    )
+    .await?;
+    tracing::info!("retrieved ideas page from database:");
+
+    Ok(Json(ApiResponse::success(ideas_page)))
 }

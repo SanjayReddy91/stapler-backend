@@ -1,8 +1,9 @@
 use sqlx::PgPool;
 use crate::errors::ApiError;
-use crate::models::project::{CreateProjectRequest, CreateProjectResponse, GetProjectResponse};
+use crate::models::project::{CreateProjectRequest, CreateProjectResponse, GetProjectResponse, ListProjectsResponse};
 use crate::db::{repositories::project_repository::ProjectRepository};
 use crate::utils::id_generator::{generate_id, EntityType};
+use chrono::{DateTime, Utc};
 
 pub struct ProjectService;
 impl ProjectService {
@@ -37,6 +38,26 @@ impl ProjectService {
             .map_err(|e| ApiError::DatabaseError(e.to_string()))?
             .ok_or_else(|| ApiError::NotFound(format!("Project with id {} not found", project_id)))?;
 
-        Ok(GetProjectResponse { project_id: project.project_id, project_name: project.project_name, repo_link: project.repo_link, description: project.description, tags: project.tags, user_id: project.user_id })
+        Ok(GetProjectResponse { project_id: project.project_id, 
+            project_name: project.project_name, 
+            repo_link: project.repo_link, 
+            description: project.description, 
+            tags: project.tags, 
+            user_id: project.user_id , 
+            created_at: project.created_at, 
+            updated_at: project.updated_at })
+    }
+
+    pub async fn get_projects_page(
+        pool: &PgPool,
+        limit: i64,
+        cursor_created_at: Option<DateTime<Utc>>,
+        cursor_project_id: Option<String>,
+    ) -> Result<ListProjectsResponse, ApiError> {
+        let projects = ProjectRepository::get_projects_page(pool, limit, cursor_created_at, cursor_project_id)
+            .await
+            .map_err(|e| ApiError::DatabaseError(e.to_string()))?;
+
+        Ok(ListProjectsResponse { projects })
     }
 }
