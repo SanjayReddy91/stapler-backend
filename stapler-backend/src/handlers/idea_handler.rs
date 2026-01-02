@@ -44,3 +44,12 @@ pub async fn list_ideas(State(state): State<AppState>, Json(payload): Json<ListI
 
     Ok(Json(ApiResponse::success(ideas_page)))
 }
+
+pub async fn like_idea(State(state): State<AppState>, Extension(user_id): Extension<String>, Path(idea_id): Path<String>) -> Result<Json<ApiResponse<()>>, ApiError> {
+    tracing::info!("liking idea from like_idea...");
+
+    IdeaService::like_idea(&state.pool, &user_id, &idea_id).await?;
+    tracing::info!("liked idea from database");
+
+    Ok(Json(ApiResponse::success(())))
+}

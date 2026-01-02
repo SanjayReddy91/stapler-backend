@@ -11,7 +11,7 @@ pub async fn create_project(State(state): State<AppState>, Extension(user_id): E
     payload.validate().map_err(|e| ApiError::ValidationError(e.to_string()))?;
 
     let created_project = ProjectService::create_project(&state.pool, user_id, payload).await?;
-    tracing::info!("pushed to db, Created project:");
+    tracing::info!("pushed to db, Created project");
     dbg!(&created_project);
 
     Ok(Json(ApiResponse::success(created_project)))
@@ -21,7 +21,7 @@ pub async fn get_project(State(state): State<AppState>, Path(project_id): Path<S
     tracing::info!("getting project from get_project...");
 
     let project = ProjectService::get_project(&state.pool, &project_id).await?;
-    tracing::info!("retrieved project from database:");
+    tracing::info!("retrieved project from database");
 
     Ok(Json(ApiResponse::success(project)))
 }
@@ -37,7 +37,16 @@ pub async fn list_projects(State(state): State<AppState>, Json(payload): Json<Li
         payload.cursor_project_id,
     )
     .await?;
-    tracing::info!("retrieved projects page from database:");
+    tracing::info!("retrieved projects page from database");
 
     Ok(Json(ApiResponse::success(projects_page)))
+}
+
+pub async fn like_project(State(state): State<AppState>, Extension(user_id): Extension<String>, Path(project_id): Path<String>) -> Result<Json<ApiResponse<()>>, ApiError> {
+    tracing::info!("liking project from like_project...");
+
+    ProjectService::like_project(&state.pool, &user_id, &project_id).await?;
+    tracing::info!("liked project from database");
+
+    Ok(Json(ApiResponse::success(())))
 }

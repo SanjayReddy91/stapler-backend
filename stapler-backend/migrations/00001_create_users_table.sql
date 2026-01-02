@@ -15,6 +15,7 @@ CREATE TABLE IF NOT EXISTS ideas (
     state TEXT,
     linked_project_id TEXT,
     user_id VARCHAR(255) REFERENCES users(user_id),
+    like_count INTEGER DEFAULT 0 NOT NULL,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
@@ -26,6 +27,23 @@ CREATE TABLE IF NOT EXISTS projects (
     description TEXT,
     tags TEXT[] NOT NULL,
     user_id VARCHAR(255) REFERENCES users(user_id),
+    like_count INTEGER DEFAULT 0 NOT NULL,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS project_likes (
+    like_id SERIAL PRIMARY KEY,
+    user_id VARCHAR(255) REFERENCES users(user_id),
+    project_id VARCHAR(255) REFERENCES projects(project_id),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    UNIQUE (user_id, project_id)
+);
+
+CREATE TABLE IF NOT EXISTS idea_likes (
+    like_id SERIAL PRIMARY KEY,
+    user_id VARCHAR(255) REFERENCES users(user_id),
+    idea_id VARCHAR(255) REFERENCES ideas(idea_id),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP NOT NULL,
+    UNIQUE (user_id, idea_id)
 );

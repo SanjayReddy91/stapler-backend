@@ -47,6 +47,7 @@ impl IdeaService {
             state: idea.state, 
             linked_project_id: idea.linked_project_id, 
             user_id: idea.user_id ,
+            like_count: idea.like_count,
             created_at: idea.created_at,
             updated_at: idea.updated_at })
     }
@@ -63,5 +64,19 @@ impl IdeaService {
             ApiError::InternalServerError})?;
 
         Ok(ListIdeasResponse { ideas })
+    }
+
+    pub async fn like_idea(
+        pool: &PgPool,
+        user_id: &str,
+        idea_id: &str,
+    ) -> Result<(), ApiError> {
+        IdeaRepository::like_idea(pool, user_id, idea_id)
+            .await
+            .map_err(|e| {
+                tracing::error!("Database error: {}", e);
+                ApiError::InternalServerError
+            })?;
+        Ok(())
     }
 }

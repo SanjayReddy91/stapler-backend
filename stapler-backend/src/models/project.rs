@@ -23,6 +23,7 @@ pub struct Project {
     pub description: String,
     pub tags: Vec<String>,
     pub user_id: String,
+    pub like_count: i32,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
 }
@@ -35,6 +36,7 @@ pub struct CreateProjectResponse {
     pub description: String,
     pub tags: Vec<String>,
     pub user_id: String,
+    pub like_count: i32,
 }
 
 impl From<Project> for CreateProjectResponse {
@@ -46,6 +48,7 @@ impl From<Project> for CreateProjectResponse {
             description: project.description,
             tags: project.tags,
             user_id: project.user_id,
+            like_count: project.like_count,
         }
     }
 }
@@ -58,6 +61,7 @@ pub struct GetProjectResponse {
     pub description: String,
     pub tags: Vec<String>,
     pub user_id: String,
+    pub like_count: i32,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
 }
@@ -67,6 +71,7 @@ pub struct ProjectSummary {
     pub project_id: String,
     pub project_name: String,
     pub tags: Vec<String>,
+    pub like_count: i32,
     pub created_at: DateTime<Utc>,
 }
 

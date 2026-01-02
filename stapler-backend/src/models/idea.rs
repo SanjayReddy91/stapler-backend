@@ -29,6 +29,7 @@ pub struct Idea {
     pub state: IdeaState,
     pub linked_project_id: Option<String>,
     pub user_id: String,
+    pub like_count: i32,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
 }
@@ -41,6 +42,7 @@ pub struct CreateIdeaResponse {
     pub tags: Vec<String>,
     pub state: IdeaState,
     pub user_id: String,
+    pub like_count: i32,
 }
 
 impl From<Idea> for CreateIdeaResponse {
@@ -52,6 +54,7 @@ impl From<Idea> for CreateIdeaResponse {
             tags: idea.tags,
             state: idea.state,
             user_id: idea.user_id,
+            like_count: idea.like_count,
         }
     }
 }
@@ -65,6 +68,7 @@ pub struct GetIdeaResponse {
     pub state: IdeaState,
     pub linked_project_id: Option<String>,
     pub user_id: String,
+    pub like_count: i32,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
 }
@@ -75,6 +79,7 @@ pub struct IdeaSummary {
     pub summary: String,
     pub tags: Vec<String>,
     pub state: IdeaState,
+    pub like_count: i32,
     pub created_at: DateTime<Utc>,
 }
 
