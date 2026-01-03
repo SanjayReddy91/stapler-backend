@@ -2,7 +2,7 @@ use sqlx::PgPool;
 use crate::errors::ApiError;
 use crate::models::project::{CreateProjectRequest, CreateProjectResponse, GetProjectResponse, ListProjectsResponse};
 use crate::db::{repositories::project_repository::ProjectRepository};
-use crate::utils::id_generator::{generate_id, EntityType};
+use crate::utils::{id_generator::{generate_id, EntityType}, url_checker::is_valid_git_url};
 use chrono::{DateTime, Utc};
 
 pub struct ProjectService;
@@ -13,6 +13,10 @@ impl ProjectService {
         payload: CreateProjectRequest,
     ) -> Result<CreateProjectResponse, ApiError> {
         let project_id = generate_id(EntityType::Project, &user_id);
+        if is_valid_git_url(&payload.repo_link) == false {
+            return Err(ApiError::BadRequest(format!("Repository link {} is not a valid git URL", payload.repo_link)));
+        }
+        
         let project = ProjectRepository::create(
             pool,
             project_id,
