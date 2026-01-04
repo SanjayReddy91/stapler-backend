@@ -25,7 +25,14 @@ pub async fn login_user(State(state): State<AppState> ,Json(payload): Json<Login
     
     // Fetch user from database based on username
     let login_response = UserService::login_user(&state.pool, payload).await?;
+    //should we do validation here too?
+    /*
+     payload
+        .validate()
+        .map_err(|e| ApiError::ValidationError(e.to_string()))?;
 
+    let login_response = UserService::login_user(&state.pool, payload).await?;
+     */
     Ok(Json(ApiResponse::success(login_response)))
 }
 

@@ -12,7 +12,7 @@ pub async fn create_project(State(state): State<AppState>, Extension(user_id): E
 
     let created_project = ProjectService::create_project(&state.pool, user_id, payload).await?;
     tracing::info!("pushed to db, Created project");
-    dbg!(&created_project);
+    dbg!(&created_project);//shouldnt be there in production
 
     Ok(Json(ApiResponse::success(created_project)))
 }
@@ -27,6 +27,8 @@ pub async fn get_project(State(state): State<AppState>, Path(project_id): Path<S
 }
 
 pub async fn list_projects(State(state): State<AppState>, Json(payload): Json<ListProjectsRequest>) -> Result<Json<ApiResponse<ListProjectsResponse>>, ApiError> {
+    //use query parameters instead of json body for pagination? 
+    // Query(payload): Query<ListProjectsRequest>, 
     tracing::info!("listing projects from list_projects...");
     payload.validate().map_err(|e| ApiError::ValidationError(e.to_string()))?;
 

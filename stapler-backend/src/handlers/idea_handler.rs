@@ -16,7 +16,7 @@ pub async fn create_idea(State(state): State<AppState>, Extension(user_id): Exte
 
     let created_idea = IdeaService::create_idea(&state.pool, user_id, payload).await?;
     tracing::info!("pushed to db, Created idea:");
-    dbg!(&created_idea);
+    dbg!(&created_idea);// this should not be left in production code
 
     Ok(Json(ApiResponse::success(created_idea)))
 }
@@ -30,6 +30,8 @@ pub async fn get_idea(State(state): State<AppState>, Path(idea_id): Path<String>
 }
 
 pub async fn list_ideas(State(state): State<AppState>, Json(payload): Json<ListIdeasRequest>) -> Result<Json<ApiResponse<ListIdeasResponse>>, ApiError> {
+    // use query parameters for pagination?
+    // Query(payload): Query<ListIdeasRequest>,
     tracing::info!("listing ideas from list_ideas...");
     payload.validate().map_err(|e| ApiError::ValidationError(e.to_string()))?;
 
