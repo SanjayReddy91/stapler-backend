@@ -1,5 +1,5 @@
 use axum::Json;
-use axum::extract::{State, Extension, Path};
+use axum::extract::{State, Extension, Path, Query};
 use validator::Validate;
 use crate::errors::ApiError;
 use crate::routes::AppState;
@@ -28,10 +28,8 @@ pub async fn get_idea(State(state): State<AppState>, Path(idea_id): Path<String>
     Ok(Json(ApiResponse::success(idea)))
 }
 
-pub async fn list_ideas(State(state): State<AppState>, Json(payload): Json<ListIdeasRequest>) -> Result<Json<ApiResponse<ListIdeasResponse>>, ApiError> {
-    // use query parameters for pagination?
-    // Query(payload): Query<ListIdeasRequest>,
-    tracing::info!("listing ideas from list_ideas...");
+pub async fn list_ideas(State(state): State<AppState>, Query(payload): Query<ListIdeasRequest>) -> Result<Json<ApiResponse<ListIdeasResponse>>, ApiError> {
+    tracing::info!("listing ideas from list_ideas with query params: {:?}", payload);
     payload.validate().map_err(|e| ApiError::ValidationError(e.to_string()))?;
 
     let ideas_page = IdeaService::get_ideas_page(
