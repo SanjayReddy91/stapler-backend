@@ -40,5 +40,5 @@ pub fn generate_id(entity_type: EntityType, seed: &str) -> String {
         EntityType::Idea => "i",
     };
     
-    format!("{}_{}", prefix, &hex_string[..9])
+    format!("{}_{}", prefix, &hex_string[..16])
 }
