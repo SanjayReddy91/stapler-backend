@@ -14,7 +14,6 @@ pub async fn create_user(State(state): State<AppState> ,Json(payload): Json<Crea
 
     let created_user_response = UserService::create_user(&state.pool, payload).await?;
     tracing::info!("pushed to db, Created user:");
-    dbg!(&created_user_response);
 
     // Converts user into CreateUserResponse via From trait
     Ok(Json(ApiResponse::success(created_user_response)))
@@ -25,7 +24,6 @@ pub async fn login_user(State(state): State<AppState> ,Json(payload): Json<Login
     
     // Fetch user from database based on username
     let login_response = UserService::login_user(&state.pool, payload).await?;
-
     Ok(Json(ApiResponse::success(login_response)))
 }
 

@@ -40,10 +40,11 @@ async fn main() -> anyhow::Result<()> {
     let app = Router::new()
         .merge(routes::api::api_routes())
         .layer(CorsLayer::permissive())
+        //some changes are needed here we cant allow all the frontend origin in production
         .layer(TraceLayer::new_for_http())
         .with_state(routes::AppState { pool });
 
-    let listener = tokio::net::TcpListener::bind(format!("{}:{}", config.server_host, config.server_port)).await.unwrap();
+    let listener = tokio::net::TcpListener::bind(format!("{}:{}", config.server_host, config.server_port)).await?;
     tracing::info!("Server running on {}:{}", config.server_host, config.server_port);
 
     axum::serve(listener, app).await?;

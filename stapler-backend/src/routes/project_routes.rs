@@ -7,7 +7,7 @@ use crate::{handlers::project_handler::{create_project, get_project, list_projec
 /// 
 pub fn project_routes() -> Router<AppState> {
     Router::new()
-        .route("/projects", post(create_project).get(list_projects))
-        .route("/projects/:project_id", get(get_project))
-        .route("/projects/:project_id/actions/like", post(like_project))
+        .route("/", post(create_project).get(list_projects))
+        .route("/:project_id", get(get_project))
+        .route("/:project_id/actions/like", post(like_project))
 }

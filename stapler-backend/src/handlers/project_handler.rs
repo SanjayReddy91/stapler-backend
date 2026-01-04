@@ -1,4 +1,4 @@
-use axum::{extract::{State, Extension, Path}, Json};
+use axum::{extract::{State, Extension, Path, Query}, Json};
 use validator::Validate;
 use crate::errors::ApiError;
 use crate::models::project::{CreateProjectRequest, CreateProjectResponse, GetProjectResponse, ListProjectsRequest, ListProjectsResponse};
@@ -12,7 +12,6 @@ pub async fn create_project(State(state): State<AppState>, Extension(user_id): E
 
     let created_project = ProjectService::create_project(&state.pool, user_id, payload).await?;
     tracing::info!("pushed to db, Created project");
-    dbg!(&created_project);
 
     Ok(Json(ApiResponse::success(created_project)))
 }
@@ -26,8 +25,8 @@ pub async fn get_project(State(state): State<AppState>, Path(project_id): Path<S
     Ok(Json(ApiResponse::success(project)))
 }
 
-pub async fn list_projects(State(state): State<AppState>, Json(payload): Json<ListProjectsRequest>) -> Result<Json<ApiResponse<ListProjectsResponse>>, ApiError> {
-    tracing::info!("listing projects from list_projects...");
+pub async fn list_projects(State(state): State<AppState>, Query(payload): Query<ListProjectsRequest>) -> Result<Json<ApiResponse<ListProjectsResponse>>, ApiError> {
+    tracing::info!("listing projects from list_projects with query params: {:?}", payload);
     payload.validate().map_err(|e| ApiError::ValidationError(e.to_string()))?;
 
     let projects_page = ProjectService::get_projects_page(

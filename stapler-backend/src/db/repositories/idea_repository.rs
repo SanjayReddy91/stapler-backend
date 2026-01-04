@@ -10,7 +10,7 @@ impl IdeaRepository {
         sqlx::query_as::<_, Idea>(
             r#"
             INSERT INTO ideas (idea_id, user_id, summary, description, tags, state)
-            VALUES ($1, $2, $3, $4, $5, 'Proposed')
+            VALUES ($1, $2, $3, $4, $5, 'open')
             RETURNING idea_id, summary, description, tags, state, linked_project_id, user_id, like_count, created_at, updated_at
             "#
         )

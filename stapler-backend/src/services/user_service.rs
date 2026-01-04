@@ -50,7 +50,7 @@ impl UserService {
                 tracing::error!("Database error: {}", e);
                 ApiError::InternalServerError})?;
 
-        tracing::info!("User {} created and stored in database with password: {}", payload.username, password_encrypted);
+        tracing::info!("User {} created successfully", payload.username);
         Ok(user.into())
     }
 
@@ -90,7 +90,7 @@ impl UserService {
     }
 
     fn generate_token(user_id: &str) -> Result<String, ApiError> {
-        let secret = std::env::var("JWT_SECRET").unwrap_or_else(|e| "use_an_actual_jwt_key_idiot".to_string());
+        let secret = std::env::var("JWT_SECRET").map_err(|_| ApiError::InternalServerError)?;
         tracing::info!(">>> Generating token for user_id: {}", user_id);
         let now = Utc::now();
         let exp = now + Duration::days(7); // Token valid for a week
@@ -112,7 +112,8 @@ impl UserService {
     }
 
     pub fn verify_token(token: &str) -> Result<Claims, ApiError> {
-        let secret = std::env::var("JWT_SECRET").unwrap_or_else(|e| "use_an_actual_jwt_key_idiot".to_string());
+        // if JWT_SECRET is not set, return error, but dont use fallback value
+        let secret = std::env::var("JWT_SECRET").map_err(|_| ApiError::InternalServerError)?;
 
         let token_data = decode::<Claims>(
             token,

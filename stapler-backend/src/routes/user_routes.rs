@@ -9,5 +9,5 @@ pub fn user_routes() -> Router<AppState> {
     Router::new()
         .route("/signup", post(create_user))
         .route("/signin", post(login_user))
-        .route("/users/:user_id", get(get_user))
+        .route("/:user_id", get(get_user))
 }

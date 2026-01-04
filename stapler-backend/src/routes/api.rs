@@ -13,15 +13,17 @@ use crate::middleware::auth_middleware::auth_middleware;
 /// To add more route modules, nest them here.
 /// 
 pub fn api_routes() -> Router<AppState> {
-    let no_auth_routes = Router::new()
-        .nest("", user_routes::user_routes());
+    let public_routes = Router::new()
+        .nest("/users", user_routes::user_routes());
 
-    let auth_routes = Router::new()
-        .nest("", idea_routes::idea_routes())
-        .nest("", project_routes::project_routes())
+    let protected_routes = Router::new()
+        .nest("/ideas", idea_routes::idea_routes())
+        .nest("/projects", project_routes::project_routes())
         .route_layer(middleware::from_fn(auth_middleware));
 
     Router::new()
-        .merge(no_auth_routes)
-        .merge(auth_routes)
+        .nest("/api/v1", Router::new()
+            .merge(public_routes)
+            .merge(protected_routes)
+        )
 }

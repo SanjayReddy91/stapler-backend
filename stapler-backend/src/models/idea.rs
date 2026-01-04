@@ -13,10 +13,20 @@ pub struct CreateIdeaRequest {
     pub tags: Vec<String>,
 }
 
-#[derive(Serialize, Debug, sqlx::Type)]
-#[sqlx(type_name = "TEXT")]
+#[derive(
+    Serialize,
+    Deserialize, // CHANGE: Added Deserialize to allow receiving IdeaState in requests
+    Debug,
+    sqlx::Type,
+    PartialEq,   // CHANGE: Added PartialEq for equality comparisons (e.g., state == Open)
+    Eq,          // CHANGE: Added Eq to satisfy standard equality traits
+)]
+// CHANGE: Added rename_all = "snake_case". 
+// This ensures variants like InProgress map to "in_progress" in the DB/JSON.
+#[sqlx(type_name = "TEXT", rename_all = "snake_case")]
+#[serde(rename_all = "snake_case")]
 pub enum IdeaState {
-    Proposed,
+    Open,        // CHANGE: Renamed from 'Proposed' to 'Open'
     InProgress,
 }
 
