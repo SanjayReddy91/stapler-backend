@@ -30,7 +30,7 @@ pub fn generate_id(entity_type: EntityType, seed: &str) -> String {
     hasher.update(input.as_bytes());
     let hash_bytes = hasher.finalize();
     
-    // Convert to hex and take first 10 characters
+    // Convert to hex and take first 16 characters
     let hex_string = format!("{:x}", hash_bytes);
     
     // Add prefix based on entity type

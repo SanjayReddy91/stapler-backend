@@ -22,7 +22,7 @@ pub fn api_routes() -> Router<AppState> {
         .route_layer(middleware::from_fn(auth_middleware));
 
     Router::new()
-        .nest("/api/v1",Router::new()
+        .nest("/api/v1", Router::new()
             .merge(public_routes)
             .merge(protected_routes)
         )
