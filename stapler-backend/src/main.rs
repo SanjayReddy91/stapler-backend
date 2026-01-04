@@ -45,7 +45,6 @@ async fn main() -> anyhow::Result<()> {
         .with_state(routes::AppState { pool });
 
     let listener = tokio::net::TcpListener::bind(format!("{}:{}", config.server_host, config.server_port)).await?;
-    //unwrap will panic and crash, ? will return error to caller so we use ?
     tracing::info!("Server running on {}:{}", config.server_host, config.server_port);
 
     axum::serve(listener, app).await?;
