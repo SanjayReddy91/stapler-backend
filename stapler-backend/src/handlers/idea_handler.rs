@@ -16,7 +16,6 @@ pub async fn create_idea(State(state): State<AppState>, Extension(user_id): Exte
 
     let created_idea = IdeaService::create_idea(&state.pool, user_id, payload).await?;
     tracing::info!("pushed to db, Created idea:");
-    dbg!(&created_idea);// this should not be left in production code
 
     Ok(Json(ApiResponse::success(created_idea)))
 }

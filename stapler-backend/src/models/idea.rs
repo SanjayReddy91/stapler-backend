@@ -27,7 +27,6 @@ pub struct CreateIdeaRequest {
 pub enum IdeaState {
     Open,        // CHANGE: Renamed from 'Proposed' to 'Open'
     InProgress,
-    Completed,   // CHANGE: Added a new 'Completed' state
 }
 
 #[derive(Serialize, Debug, FromRow)]

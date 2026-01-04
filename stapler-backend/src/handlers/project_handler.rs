@@ -12,7 +12,6 @@ pub async fn create_project(State(state): State<AppState>, Extension(user_id): E
 
     let created_project = ProjectService::create_project(&state.pool, user_id, payload).await?;
     tracing::info!("pushed to db, Created project");
-    dbg!(&created_project);//shouldnt be there in production
 
     Ok(Json(ApiResponse::success(created_project)))
 }
