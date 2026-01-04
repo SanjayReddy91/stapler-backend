@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS ideas (
     description TEXT NOT NULL,
     tags TEXT[] NOT NULL,
     state TEXT NOT NULL CHECK (state IN ('open', 'in_progress')),
-    linked_project_id VARCHAR(255) REFERENCES projects(project_id),
+    linked_project_id VARCHAR(255) REFERENCES projects(project_id) ON DELETE SET NULL,
     user_id VARCHAR(255) NOT NULL REFERENCES users(user_id),
     like_count INTEGER DEFAULT 0 NOT NULL,
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
