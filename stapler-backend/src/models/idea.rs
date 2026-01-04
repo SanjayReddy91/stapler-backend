@@ -23,7 +23,8 @@ pub struct CreateIdeaRequest {
 )]
 // CHANGE: Added rename_all = "snake_case". 
 // This ensures variants like InProgress map to "in_progress" in the DB/JSON.
-#[sqlx(type_name = "TEXT", rename_all = "snake_case")] 
+#[sqlx(type_name = "TEXT", rename_all = "snake_case")]
+#[serde(rename_all = "snake_case")]
 pub enum IdeaState {
     Open,        // CHANGE: Renamed from 'Proposed' to 'Open'
     InProgress,
