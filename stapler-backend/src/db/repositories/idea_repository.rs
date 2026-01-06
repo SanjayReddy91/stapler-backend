@@ -1,5 +1,3 @@
-use std::result;
-
 use sqlx::PgPool;
 use crate::models::idea::{Idea, IdeaSummary};
 use chrono::{DateTime, Utc};

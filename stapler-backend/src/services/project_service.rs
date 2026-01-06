@@ -25,6 +25,7 @@ impl ProjectService {
             payload.repo_link,
             payload.description,
             payload.tags,
+            payload.difficulty
         )
         .await
         .map_err(|e| {
@@ -53,6 +54,7 @@ impl ProjectService {
             tags: project.tags, 
             user_id: project.user_id ,
             like_count: project.like_count, 
+            difficulty: project.difficulty,
             created_at: project.created_at, 
             updated_at: project.updated_at })
     }

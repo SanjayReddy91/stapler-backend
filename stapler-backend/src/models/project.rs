@@ -13,6 +13,15 @@ pub struct CreateProjectRequest {
     pub description: String,
     #[validate(length(min = 1, max = 10))]
     pub tags: Vec<String>,
+    pub difficulty: Difficulty,
+}
+
+#[derive(Serialize, Deserialize, Debug, sqlx::Type)]
+#[sqlx(type_name = "TEXT")]
+pub enum Difficulty {
+    Beginner,
+    Intermediate,
+    Advanced,
 }
 
 #[derive(Serialize, Debug, FromRow)]
@@ -24,6 +33,7 @@ pub struct Project {
     pub tags: Vec<String>,
     pub user_id: String,
     pub like_count: i32,
+    pub difficulty: Difficulty,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
 }
@@ -37,6 +47,7 @@ pub struct CreateProjectResponse {
     pub tags: Vec<String>,
     pub user_id: String,
     pub like_count: i32,
+    pub difficulty: Difficulty,
 }
 
 impl From<Project> for CreateProjectResponse {
@@ -49,6 +60,7 @@ impl From<Project> for CreateProjectResponse {
             tags: project.tags,
             user_id: project.user_id,
             like_count: project.like_count,
+            difficulty: project.difficulty,
         }
     }
 }
@@ -62,6 +74,7 @@ pub struct GetProjectResponse {
     pub tags: Vec<String>,
     pub user_id: String,
     pub like_count: i32,
+    pub difficulty: Difficulty,
     pub created_at: DateTime<Utc>,
     pub updated_at: DateTime<Utc>,
 }
@@ -72,6 +85,7 @@ pub struct ProjectSummary {
     pub project_name: String,
     pub tags: Vec<String>,
     pub like_count: i32,
+    pub difficulty: Difficulty,
     pub created_at: DateTime<Utc>,
 }
 
