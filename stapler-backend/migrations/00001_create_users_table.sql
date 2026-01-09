@@ -51,11 +51,11 @@ CREATE TABLE IF NOT EXISTS idea_likes (
 
 CREATE TABLE IF NOT EXISTS project_stats (
     project_id VARCHAR(255) PRIMARY KEY REFERENCES projects(project_id),
-    commit_count_30d INTEGER DEFAULT 0 NOT NULL,
-    open_issue_count INTEGER DEFAULT 0 NOT NULL,
-    good_first_issues_count INTEGER DEFAULT 0 NOT NULL,
-    bug_enhancement_issues_count INTEGER DEFAULT 0 NOT NULL,
-    unassigned_issues_count INTEGER DEFAULT 0 NOT NULL,
+    commit_count_30d INTEGER DEFAULT 0 NOT NULL, -- Max only 100 for now due to pagination limit
+    open_issue_count INTEGER DEFAULT 0 NOT NULL, -- Max only 100 for now due to pagination limit
+    good_first_issues_count INTEGER DEFAULT 0 NOT NULL, -- Max only 100 for now due to pagination limit
+    bug_enhancement_issues_count INTEGER DEFAULT 0 NOT NULL, -- Max only 100 for now due to pagination limit
+    unassigned_issues_count INTEGER DEFAULT 0 NOT NULL, -- Max only 100 for now due to pagination limit
     active_contributors_count_30d INTEGER DEFAULT 0 NOT NULL,
     has_readme BOOLEAN DEFAULT FALSE NOT NULL,
     has_contributing_md BOOLEAN DEFAULT FALSE NOT NULL,
@@ -63,7 +63,6 @@ CREATE TABLE IF NOT EXISTS project_stats (
     days_since_created INTEGER DEFAULT 0 NOT NULL, -- Default value should be 1971 to not game system if not inserted
     days_since_last_activity INTEGER DEFAULT 0 NOT NULL, -- Default value should be 1971 to not game system if no activity yet
     mentors_backed_count INTEGER DEFAULT 0 NOT NULL,
-    mentor_activity_30d BOOLEAN DEFAULT FALSE NOT NULL,
     updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
     -- Derived metrics calculated during data ingestion and updated here
     freshness_score FLOAT DEFAULT 0.0 NOT NULL, -- exp( -days_since_created / 14)
@@ -115,8 +114,7 @@ SELECT
 FROM projects p
 JOIN project_stats ps ON p.project_id = ps.project_id
 WHERE 
-    ps.mentors_backed_count >= 1 AND
-    ps.mentor_activity_30d = TRUE;
+    ps.mentors_backed_count >= 1;
 
 -- Beginner Friendly bucket
 CREATE VIEW beginner_friendly AS

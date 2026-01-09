@@ -44,7 +44,7 @@ impl ProjectRepository {
             (Some(created_at), Some(project_id)) => {
                 sqlx::query_as::<_,ProjectSummary>(
                     r#"
-                    SELECT project_id, project_name, tags, like_count, difficulty, created_at
+                    SELECT project_id, project_name, tags, like_count, difficulty, repo_link, created_at
                     FROM projects
                     WHERE (created_at, project_id) < ($1, $2)
                     ORDER BY created_at DESC, project_id DESC
@@ -60,7 +60,7 @@ impl ProjectRepository {
             _ => {
                 sqlx::query_as::<_,ProjectSummary>(
                     r#"
-                    SELECT project_id, project_name, tags, like_count, difficulty, created_at
+                    SELECT project_id, project_name, tags, like_count, difficulty, repo_link, created_at
                     FROM projects
                     ORDER BY created_at DESC, project_id DESC
                     LIMIT $1
@@ -109,5 +109,31 @@ impl ProjectRepository {
         
         tx.commit().await?;
         Ok(())
+    }
+
+    pub async fn refresh_stats_24h(pool: &PgPool) -> Result<bool, sqlx::Error> {
+        let projects: Vec<ProjectSummary> = Self::get_projects_page(pool, 100, None, None).await?;
+        for project in projects {
+            let repo_link = project.repo_link;
+            // Placeholder for actual GitHub API call to fetch stats
+            // Use octacrab to interact with GitHub API
+            // need all the belo stats:
+
+            // commit_count_30d INTEGER DEFAULT 0 NOT NULL,
+            // open_issue_count INTEGER DEFAULT 0 NOT NULL,
+            // good_first_issues_count INTEGER DEFAULT 0 NOT NULL,
+            // bug_enhancement_issues_count INTEGER DEFAULT 0 NOT NULL,
+            // unassigned_issues_count INTEGER DEFAULT 0 NOT NULL,
+            // active_contributors_count_30d INTEGER DEFAULT 0 NOT NULL,
+            // has_readme BOOLEAN DEFAULT FALSE NOT NULL,
+            // has_contributing_md BOOLEAN DEFAULT FALSE NOT NULL,
+            // has_setup_instructions BOOLEAN DEFAULT FALSE NOT NULL,
+            // days_since_created INTEGER DEFAULT 0 NOT NULL, -- Default value should be 1971 to not game system if not inserted
+            // days_since_last_activity INTEGER DEFAULT 0 NOT NULL, -- Default value should be 1971 to not game system if no activity yet
+            // mentors_backed_count INTEGER DEFAULT 0 NOT NULL,
+            // mentor_activity_30d BOOLEAN DEFAULT FALSE NOT NULL,
+            // updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
+        }
+        Ok(true)
     }
 }

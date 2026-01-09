@@ -86,6 +86,7 @@ pub struct ProjectSummary {
     pub tags: Vec<String>,
     pub like_count: i32,
     pub difficulty: Difficulty,
+    pub repo_link: String,
     pub created_at: DateTime<Utc>,
 }
 
@@ -100,4 +101,18 @@ pub struct ListProjectsRequest {
 #[derive(Serialize, Debug)]
 pub struct ListProjectsResponse {
     pub projects: Vec<ProjectSummary>,
+}
+
+#[derive(Debug)]
+pub struct ProjectStatsFromGithub {
+    pub commit_count_30d: i32,
+    pub open_issue_count: i32,
+    pub good_first_issues_count: i32,
+    pub bug_enhancement_issues_count: i32,
+    pub unassigned_issues_count: i32,
+    pub active_contributors_count_30d: i32,
+    pub has_readme: bool,
+    pub has_contributing_md: bool,
+    pub has_setup_instructions: bool,
+    pub days_since_last_activity: i32,
 }
