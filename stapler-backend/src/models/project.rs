@@ -1,7 +1,7 @@
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use sqlx::prelude::FromRow;
 use validator_derive::Validate;
-use chrono::{DateTime, Utc};
 
 #[derive(Debug, Deserialize, Validate)]
 pub struct CreateProjectRequest {
@@ -117,27 +117,10 @@ pub struct ProjectStatsFromGithub {
     pub has_setup_instructions: bool,
     pub days_since_created: i32,
     pub days_since_last_activity: i32,
-    pub mentors_backed_count: i32
-}
-
-#[derive(Debug)]
-pub struct ProjectStats {
-    pub project_id: String,
-    pub commit_count_30d: i32,
-    pub open_issue_count: i32,
-    pub good_first_issues_count: i32,
-    pub bug_enhancement_issues_count: i32,
-    pub unassigned_issues_count: i32,
-    pub active_contributors_count_30d: i32,
-    pub has_readme: bool,
-    pub has_contributing_md: bool,
-    pub has_setup_instructions: bool,
-    pub days_since_created: i32,
-    pub days_since_last_activity: i32,
     pub mentors_backed_count: i32,
     pub freshness_score: f32, // Derived Atrributes
-    pub activity_score: f32, // Derived Atrributes
-    pub balance_score: f32, // Derived Atrributes
-    pub need_score: f32, // Derived Atrributes
-    pub clarity_score: f32, // Derived Atrributes
+    pub activity_score: f32,  // Derived Atrributes
+    pub balance_score: f32,   // Derived Atrributes
+    pub need_score: f32,      // Derived Atrributes
+    pub clarity_score: f32,   // Derived Atrributes
 }

@@ -2,10 +2,9 @@ use crate::db::repositories::project_repository::ProjectRepository;
 use crate::errors::ApiError;
 use crate::models::project::{
     CreateProjectRequest, CreateProjectResponse, GetProjectResponse, ListProjectsResponse,
-    ProjectStats, ProjectStatsFromGithub,
+    ProjectStatsFromGithub,
 };
 use crate::utils::{
-    derived_stats_caluculator::calculate_derived_stats,
     id_generator::{EntityType, generate_id},
     project_stats_fetcher::fetch_project_stats,
     url_checker::is_valid_git_url,
@@ -120,7 +119,7 @@ impl ProjectService {
         let mut cursor_project_id: Option<String> = None;
 
         let mut project_stats_from_github: Vec<ProjectStatsFromGithub>;
-        let mut project_stats_insert: Vec<ProjectStats>;
+        let mut project_stats_insert: Vec<ProjectStatsFromGithub>;
 
         let page_size: usize = 100;
         loop {
@@ -133,7 +132,6 @@ impl ProjectService {
             .await?;
 
             // fetch from github
-            // calculate derived stats
             // insert into DB
             if projects.projects.len() < page_size {
                 break;

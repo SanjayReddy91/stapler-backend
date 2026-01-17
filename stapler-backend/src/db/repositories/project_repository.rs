@@ -1,4 +1,4 @@
-use crate::models::project::{Difficulty, Project, ProjectStats, ProjectSummary};
+use crate::models::project::{Difficulty, Project, ProjectStatsFromGithub, ProjectSummary};
 use chrono::{DateTime, Utc};
 use sqlx::PgPool;
 
@@ -130,9 +130,9 @@ impl ProjectRepository {
     /// Or should we continue with calculation at repo level and just insert here.
     pub async fn insert_project_stats(
         pool: &PgPool,
-        project_stats: Vec<ProjectStats>,
-    ) -> Result<Option<Vec<ProjectStats>>, sqlx::Error> {
-        let mut failed_inserts: Vec<ProjectStats> = vec![];
+        project_stats: Vec<ProjectStatsFromGithub>,
+    ) -> Result<Option<Vec<ProjectStatsFromGithub>>, sqlx::Error> {
+        let mut failed_inserts: Vec<ProjectStatsFromGithub> = vec![];
 
         // Start a transaction
         let mut tx = pool.begin().await?;
@@ -211,7 +211,7 @@ impl ProjectRepository {
 
             // If failed insert in failed rows and retry later.
             if result == 0 {
-                failed_inserts.push(ProjectStats {
+                failed_inserts.push(ProjectStatsFromGithub {
                     project_id: project.project_id,
                     commit_count_30d: project.commit_count_30d,
                     open_issue_count: project.open_issue_count,
@@ -234,7 +234,8 @@ impl ProjectRepository {
             }
         }
         //commit()
-        tx.commit()
+        let _ = tx
+            .commit()
             .await
             .map_err(|e| tracing::error!("Error in inserting project stats: {}", e));
         if failed_inserts.len() > 0 {

@@ -3,6 +3,8 @@ use chrono::{DateTime, Duration, Utc};
 use octocrab::{Octocrab, params::State};
 use std::collections::HashSet;
 
+///
+/// TODO: Should this use paralell processing? *****
 pub async fn fetch_project_stats(
     owner: &str,
     repo_name: &str,
@@ -25,8 +27,9 @@ pub async fn fetch_project_stats(
 /// 9 API calls per project
 /// Should target 500 projects stats update per hour. (Ideally 550 possible)
 ///
-/// TODO: Need back off and retry strategy if for any project fetching fails.
-/// TODO: Handle errors better: 4xx -> not authenticated or rate limit exceed. (Dont retry and stop operation from there.)
+/// TODO: Need back off and retry strategy if for any project fetching fails. *****
+/// TODO: Handle errors better: 4xx -> not authenticated or rate limit exceed. (Dont retry and stop operation from there.) *****
+/// TODO: Use Arc<Mutex<Vec<T>>> when making calls paralelly if needed. If only single thread of execution then just use vector. *****
 async fn fetch_project_stats_internal(
     octocrab: Octocrab,
     owner: &str,
@@ -68,6 +71,26 @@ async fn fetch_project_stats_internal(
     let last_activity_diff = Utc::now() - last_activity_at;
     let created_diff = Utc::now() - created_at;
 
+    let freshness_score = (-created_diff.num_days() as f32 / 14.0).exp();
+    let activity_score = 0.6 * (-last_activity_diff.num_days() as f32 / 7.0).exp()
+        + 0.4 * (commit_info.0 as f32 / (5.0 * (commit_info.1 as f32) + 1.0)).tanh();
+    let balance_score = 1.0 / (commit_info.1 as f32 + 1.0);
+    let need_score = unassigned_count as f32 * activity_score;
+    let mut clarity_score = 0.0;
+
+    //readme
+    if beginner_info.0 {
+        clarity_score += 0.4;
+    }
+    //contriubuting md
+    if beginner_info.1 {
+        clarity_score += 0.3;
+    }
+    //instructions setup
+    if beginner_info.2 {
+        clarity_score += 0.3;
+    }
+
     let stats = ProjectStatsFromGithub {
         project_id: project_id.to_string(),
         commit_count_30d: commit_info.0,
@@ -82,6 +105,11 @@ async fn fetch_project_stats_internal(
         days_since_created: created_diff.num_days() as i32,
         days_since_last_activity: last_activity_diff.num_days() as i32,
         mentors_backed_count: 0i32, // Change to actual value when mentors part is implemented
+        freshness_score,
+        activity_score,
+        balance_score,
+        need_score,
+        clarity_score,
     };
 
     Ok(stats)
