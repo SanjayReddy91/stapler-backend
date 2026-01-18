@@ -1,19 +1,82 @@
-use crate::models::project::ProjectStatsFromGithub;
+use crate::models::project::{ProjectStatsFromGithub, ProjectSummary};
+use crate::utils::url_checker::extract_github_owner_repo;
 use chrono::{DateTime, Duration, Utc};
 use octocrab::{Octocrab, params::State};
 use std::collections::HashSet;
+use std::sync::Arc;
+use tokio::{sync::Semaphore, task::JoinSet};
+use tracing::error;
 
-///
-/// TODO: Should this use paralell processing? *****
-pub async fn fetch_project_stats(
+pub async fn fetch_project_stats_paralelly(
+    projects: Vec<ProjectSummary>,
+    token: &str,
+    max_concurrent: usize,
+) -> octocrab::Result<Vec<ProjectStatsFromGithub>> {
+    // Call fetch_project_stats paralelly
+    let semaphore = Arc::new(Semaphore::new(max_concurrent));
+    let mut tasks = JoinSet::new();
+
+    for project in projects {
+        let sem_clone = Arc::clone(&semaphore);
+        let project = project.clone();
+        let token = token.to_string();
+
+        tasks.spawn(async move {
+            // Acquire semaphore permit
+            let _permit = sem_clone.acquire().await.unwrap();
+
+            match extract_github_owner_repo(&project.repo_link) {
+                Some((owner, repo)) => {
+                    match fetch_project_stats(
+                        owner,
+                        repo,
+                        &project.project_id,
+                        project.created_at,
+                        &token,
+                    )
+                    .await
+                    {
+                        Ok(stats) => Some(stats),
+                        Err(e) => {
+                            error!("Failed to fetch stats for {}/{}: {}", owner, repo, e);
+                            None
+                        }
+                    }
+                }
+                None => {
+                    error!(
+                        "Invalid GitHub URL for project {}: {}",
+                        project.project_id, project.repo_link
+                    );
+                    None
+                }
+            }
+            // Permit is automatically released when _permit is dropped
+        });
+    }
+
+    let mut project_stats = Vec::new();
+
+    while let Some(result) = tasks.join_next().await {
+        match result {
+            Ok(Some(stats)) => project_stats.push(stats),
+            Ok(None) => {}
+            Err(e) => {
+                error!("Task panicked: {}", e);
+            }
+        }
+    }
+
+    Ok(project_stats)
+}
+
+async fn fetch_project_stats(
     owner: &str,
     repo_name: &str,
     project_id: &str,
     created_at: DateTime<Utc>,
+    token: &str,
 ) -> octocrab::Result<ProjectStatsFromGithub> {
-    //TODO: Need to fetch github token somehow
-    let token = "some_token".to_string();
-
     let octocrab = Octocrab::builder().personal_token(token).build()?;
 
     let stats =
@@ -28,8 +91,6 @@ pub async fn fetch_project_stats(
 /// Should target 500 projects stats update per hour. (Ideally 550 possible)
 ///
 /// TODO: Need back off and retry strategy if for any project fetching fails. *****
-/// TODO: Handle errors better: 4xx -> not authenticated or rate limit exceed. (Dont retry and stop operation from there.) *****
-/// TODO: Use Arc<Mutex<Vec<T>>> when making calls paralelly if needed. If only single thread of execution then just use vector. *****
 async fn fetch_project_stats_internal(
     octocrab: Octocrab,
     owner: &str,
@@ -37,37 +98,135 @@ async fn fetch_project_stats_internal(
     project_id: &str,
     created_at: DateTime<Utc>,
 ) -> Result<ProjectStatsFromGithub, octocrab::Error> {
-    let open_issues_count = count_issues(&octocrab, owner, repo_name, State::Open, None).await?; // 1 api call
+    use futures::join;
 
-    let good_first_issues_count = count_issues(
-        &octocrab,
-        owner,
-        repo_name,
-        State::Open,
-        Some("good first issue"),
-    )
-    .await?; // 1 api call
+    // Launch major API calls concurrently and handle errors per-call
+    let (
+        open_issues_res,
+        good_first_issues_res,
+        bug_issues_res,
+        enhancement_issues_res,
+        unassigned_count_res,
+        commit_info_res,
+        beginner_info,
+        last_activity_at_res,
+    ) = join!(
+        count_issues(&octocrab, owner, repo_name, State::Open, None),
+        count_issues(
+            &octocrab,
+            owner,
+            repo_name,
+            State::Open,
+            Some("good first issue")
+        ),
+        count_issues(&octocrab, owner, repo_name, State::Open, Some("bug")),
+        count_issues(
+            &octocrab,
+            owner,
+            repo_name,
+            State::Open,
+            Some("enhancement")
+        ),
+        count_unassigned_issues(&octocrab, owner, repo_name),
+        get_commits_and_contributors_last_30_days(&octocrab, owner, repo_name),
+        check_documentation_files(&octocrab, owner, repo_name),
+        last_activity_at(&octocrab, owner, repo_name)
+    );
 
-    let bug_issues_count =
-        count_issues(&octocrab, owner, repo_name, State::Open, Some("bug")).await?; // 1 api call
+    // Helper for error code extraction and short-circuit on 4xx/unauthorized/rate limit
+    fn is_hard_stop(err: &octocrab::Error) -> bool {
+        use octocrab::Error;
+        match err {
+            Error::GitHub { source, .. } => {
+                let code = source.status_code.as_u16();
+                code == 401 || code == 403 || code == 429
+            }
+            _ => false,
+        }
+    }
 
-    let enhancement_issues_count = count_issues(
-        &octocrab,
-        owner,
-        repo_name,
-        State::Open,
-        Some("enhancement"),
-    )
-    .await?; // 1 api call
+    // Handle open issues
+    let open_issues_count = match open_issues_res {
+        Ok(count) => count,
+        Err(e) => {
+            if is_hard_stop(&e) {
+                error!("Critical: open issues 4xx error: {}", e);
+                return Err(e);
+            }
+            error!("Failed to fetch open issues: {}", e);
+            0
+        }
+    };
 
-    let unassigned_count = count_unassigned_issues(&octocrab, owner, repo_name).await?; // 1 call
+    // Handle good first issues
+    let good_first_issues_count = match good_first_issues_res {
+        Ok(count) => count,
+        Err(e) => {
+            if is_hard_stop(&e) {
+                error!("Critical: good first issues 4xx error: {}", e);
+                return Err(e);
+            }
+            error!("Failed to fetch good first issues: {}", e);
+            0
+        }
+    };
 
-    let commit_info =
-        get_commits_and_contributors_last_30_days(&octocrab, owner, repo_name).await?; // 1 call
+    // Handle bug issues
+    let bug_issues_count = match bug_issues_res {
+        Ok(count) => count,
+        Err(e) => {
+            if is_hard_stop(&e) {
+                error!("Critical: bug issues 4xx error: {}", e);
+                return Err(e);
+            }
+            error!("Failed to fetch bug issues: {}", e);
+            0
+        }
+    };
 
-    let beginner_info = check_documentation_files(&octocrab, owner, repo_name).await; // 2 API calls
+    // Handle enhancement issues
+    let enhancement_issues_count = match enhancement_issues_res {
+        Ok(count) => count,
+        Err(e) => {
+            if is_hard_stop(&e) {
+                error!("Critical: enhancement issues 4xx error: {}", e);
+                return Err(e);
+            }
+            error!("Failed to fetch enhancement issues: {}", e);
+            0
+        }
+    };
 
-    let last_activity_at = last_activity_at(&octocrab, owner, repo_name).await; // 1 call
+    // Handle unassigned issues
+    let unassigned_count = match unassigned_count_res {
+        Ok(count) => count,
+        Err(e) => {
+            if is_hard_stop(&e) {
+                error!("Critical: unassigned issues 4xx error: {}", e);
+                return Err(e);
+            }
+            error!("Failed to fetch unassigned issues: {}", e);
+            0
+        }
+    };
+
+    // Handle commit info
+    let commit_info = match commit_info_res {
+        Ok(info) => info,
+        Err(e) => {
+            if is_hard_stop(&e) {
+                error!("Critical: commit info 4xx error: {}", e);
+                return Err(e);
+            }
+            error!("Failed to fetch commit info: {}", e);
+            (0, 0)
+        }
+    };
+
+    let (has_readme, has_contributing_md, has_setup_instructions) = beginner_info;
+
+    // last_activity_at is not fallible, always returns
+    let last_activity_at = last_activity_at_res;
     let last_activity_diff = Utc::now() - last_activity_at;
     let created_diff = Utc::now() - created_at;
 
@@ -79,15 +238,15 @@ async fn fetch_project_stats_internal(
     let mut clarity_score = 0.0;
 
     //readme
-    if beginner_info.0 {
+    if has_readme {
         clarity_score += 0.4;
     }
     //contriubuting md
-    if beginner_info.1 {
+    if has_contributing_md {
         clarity_score += 0.3;
     }
     //instructions setup
-    if beginner_info.2 {
+    if has_setup_instructions {
         clarity_score += 0.3;
     }
 
@@ -99,9 +258,9 @@ async fn fetch_project_stats_internal(
         bug_enhancement_issues_count: bug_issues_count + enhancement_issues_count,
         unassigned_issues_count: unassigned_count,
         active_contributors_count_30d: commit_info.1,
-        has_readme: beginner_info.0,
-        has_contributing_md: beginner_info.1,
-        has_setup_instructions: beginner_info.2,
+        has_readme,
+        has_contributing_md,
+        has_setup_instructions,
         days_since_created: created_diff.num_days() as i32,
         days_since_last_activity: last_activity_diff.num_days() as i32,
         mentors_backed_count: 0i32, // Change to actual value when mentors part is implemented
@@ -190,7 +349,9 @@ async fn check_documentation_files(
                 }
             }
         }
-        Err(_) => {}
+        Err(err) => {
+            error!("Failed to fetch documentation files in root: {}", err);
+        }
     }
 
     // Also check .github directory if not found
@@ -218,7 +379,9 @@ async fn check_documentation_files(
                     }
                 }
             }
-            Err(_) => {}
+            Err(err) => {
+                error!("Failed to fetch documentation files in .github: {}", err);
+            }
         }
     }
 
@@ -266,7 +429,9 @@ async fn last_activity_at(octocrab: &Octocrab, owner: &str, repo: &str) -> DateT
                 }
             }
         }
-        Err(_) => {}
+        Err(err) => {
+            error!("Failed to determine last activity: {}", err);
+        }
     }
     Utc::now() - Duration::days(100)
 }

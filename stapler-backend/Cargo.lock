@@ -2306,6 +2306,7 @@ dependencies = [
  "bcrypt",
  "chrono",
  "dotenvy",
+ "futures",
  "jsonwebtoken 9.3.1",
  "log",
  "octocrab",

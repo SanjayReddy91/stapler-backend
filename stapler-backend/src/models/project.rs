@@ -16,7 +16,7 @@ pub struct CreateProjectRequest {
     pub difficulty: Difficulty,
 }
 
-#[derive(Serialize, Deserialize, Debug, sqlx::Type)]
+#[derive(Serialize, Deserialize, Debug, sqlx::Type, Clone)]
 #[sqlx(type_name = "TEXT")]
 pub enum Difficulty {
     Beginner,
@@ -79,7 +79,7 @@ pub struct GetProjectResponse {
     pub updated_at: DateTime<Utc>,
 }
 
-#[derive(Serialize, Debug, FromRow)]
+#[derive(Serialize, Debug, FromRow, Clone)]
 pub struct ProjectSummary {
     pub project_id: String,
     pub project_name: String,

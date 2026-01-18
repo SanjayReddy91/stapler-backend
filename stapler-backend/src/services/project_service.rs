@@ -1,3 +1,5 @@
+use std::mem::min_align_of;
+
 use crate::db::repositories::project_repository::ProjectRepository;
 use crate::errors::ApiError;
 use crate::models::project::{
@@ -6,7 +8,7 @@ use crate::models::project::{
 };
 use crate::utils::{
     id_generator::{EntityType, generate_id},
-    project_stats_fetcher::fetch_project_stats,
+    project_stats_fetcher::fetch_project_stats_paralelly,
     url_checker::is_valid_git_url,
 };
 use chrono::{DateTime, Utc};
@@ -114,12 +116,12 @@ impl ProjectService {
     /// Assuming all API calls and DB writes will succeed for now.
     /// TODO: If anything fails need to retry them, store in queue
     /// Should be idempotent
-    pub async fn update_project_stats(pool: &PgPool) -> Result<(), ApiError> {
+    pub async fn update_project_stats(pool: &PgPool, token: String) -> Result<(), ApiError> {
+        tracing::info!("Starting update of project ststs at service...");
         let mut cursor_created_at: Option<DateTime<Utc>> = None;
         let mut cursor_project_id: Option<String> = None;
 
-        let mut project_stats_from_github: Vec<ProjectStatsFromGithub>;
-        let mut project_stats_insert: Vec<ProjectStatsFromGithub>;
+        let mut project_stats_from_github: Vec<ProjectStatsFromGithub> = Vec::new();
 
         let page_size: usize = 100;
         loop {
@@ -132,8 +134,36 @@ impl ProjectService {
             .await?;
 
             // fetch from github
+            let mut project_stats =
+                fetch_project_stats_paralelly(projects.projects.clone(), &token, 50)
+                    .await
+                    .map_err(|e| {
+                        tracing::error!("Github project stats fetch error: {}", e);
+                        ApiError::InternalServerError
+                    })?;
+            // insert into vector
+            project_stats_from_github.append(&mut project_stats);
+
             // insert into DB
+            if projects.projects.clone().len() > 500 {
+                ProjectRepository::insert_project_stats(pool, &project_stats_from_github)
+                    .await
+                    .map_err(|e| {
+                        tracing::error!("Database error: {}", e);
+                        ApiError::InternalServerError
+                    })?;
+                project_stats_from_github.clear();
+            }
+
             if projects.projects.len() < page_size {
+                // insert before exiting the loop
+                ProjectRepository::insert_project_stats(pool, &project_stats_from_github)
+                    .await
+                    .map_err(|e| {
+                        tracing::error!("Database error: {}", e);
+                        ApiError::InternalServerError
+                    })?;
+                project_stats_from_github.clear();
                 break;
             }
             cursor_created_at = Some(projects.projects.get(page_size - 1).unwrap().created_at);

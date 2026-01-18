@@ -125,12 +125,9 @@ impl ProjectRepository {
         Ok(())
     }
 
-    ///
-    /// TODO: Is calculation of dervied attributes here a good idea?
-    /// Or should we continue with calculation at repo level and just insert here.
     pub async fn insert_project_stats(
         pool: &PgPool,
-        project_stats: Vec<ProjectStatsFromGithub>,
+        project_stats: &Vec<ProjectStatsFromGithub>,
     ) -> Result<Option<Vec<ProjectStatsFromGithub>>, sqlx::Error> {
         let mut failed_inserts: Vec<ProjectStatsFromGithub> = vec![];
 
@@ -212,7 +209,7 @@ impl ProjectRepository {
             // If failed insert in failed rows and retry later.
             if result == 0 {
                 failed_inserts.push(ProjectStatsFromGithub {
-                    project_id: project.project_id,
+                    project_id: project.project_id.clone(),
                     commit_count_30d: project.commit_count_30d,
                     open_issue_count: project.open_issue_count,
                     good_first_issues_count: project.good_first_issues_count,
