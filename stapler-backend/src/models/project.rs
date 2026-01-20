@@ -118,9 +118,9 @@ pub struct ProjectStatsFromGithub {
     pub days_since_created: i32,
     pub days_since_last_activity: i32,
     pub mentors_backed_count: i32,
-    pub freshness_score: f32, // Derived Atrributes
-    pub activity_score: f32,  // Derived Atrributes
-    pub balance_score: f32,   // Derived Atrributes
-    pub need_score: f32,      // Derived Atrributes
-    pub clarity_score: f32,   // Derived Atrributes
+    pub freshness_score: f32, // Derived Attributes
+    pub activity_score: f32,  // Derived Attributes
+    pub balance_score: f32,   // Derived Attributes
+    pub need_score: f32,      // Derived Attributes
+    pub clarity_score: f32,   // Derived Attributes
 }

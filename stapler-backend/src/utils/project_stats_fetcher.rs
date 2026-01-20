@@ -241,7 +241,7 @@ async fn fetch_project_stats_internal(
     if has_readme {
         clarity_score += 0.4;
     }
-    //contriubuting md
+    //contributing md
     if has_contributing_md {
         clarity_score += 0.3;
     }

@@ -117,7 +117,7 @@ impl ProjectService {
     /// TODO: If anything fails need to retry them, store in queue
     /// Should be idempotent
     pub async fn update_project_stats(pool: &PgPool, token: String) -> Result<(), ApiError> {
-        tracing::info!("Starting update of project ststs at service...");
+        tracing::info!("Starting update of project stats at service...");
         let mut cursor_created_at: Option<DateTime<Utc>> = None;
         let mut cursor_project_id: Option<String> = None;
 
@@ -144,8 +144,8 @@ impl ProjectService {
             // insert into vector
             project_stats_from_github.append(&mut project_stats);
 
-            // insert into DB
-            if projects.projects.clone().len() > 500 {
+            // insert into DB when at least 500 stats have been accumulated
+            if project_stats_from_github.len() >= 500 {
                 ProjectRepository::insert_project_stats(pool, &project_stats_from_github)
                     .await
                     .map_err(|e| {

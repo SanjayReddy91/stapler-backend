@@ -13,6 +13,7 @@ CREATE TABLE IF NOT EXISTS projects (
     repo_link VARCHAR(255) NOT NULL,
     description TEXT,
     tags TEXT[] NOT NULL,
+    difficulty TEXT NOT NULL,
     user_id VARCHAR(255) NOT NULL REFERENCES users(user_id),
     like_count INTEGER DEFAULT 0 NOT NULL,
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
@@ -83,12 +84,12 @@ SELECT
     p.like_count,
     p.difficulty,
     p.created_at,
-    {
+    (
         0.45 * ps.need_score +
         0.25 * ps.balance_score +
         0.20 * ps.activity_score +
         0.10 * ps.clarity_score 
-    } AS score
+    ) AS score
 FROM projects p
 JOIN project_stats ps ON p.project_id = ps.project_id
 WHERE
@@ -105,12 +106,12 @@ SELECT
     p.like_count,
     p.difficulty,
     p.created_at,
-    {
+    (
         0.40 * ps.activity_score +
         0.25 * ps.mentors_backed_count +
         0.20 * ps.clarity_score +
         0.15 * ps.freshness_score
-    } AS score
+    ) AS score
 FROM projects p
 JOIN project_stats ps ON p.project_id = ps.project_id
 WHERE 
@@ -125,12 +126,12 @@ SELECT
     p.like_count,
     p.difficulty,
     p.created_at,
-    {
+    (
         0.35 * ps.clarity_score +
         0.30 * ps.good_first_issues_count +
         0.20 * ps.balance_score +
         0.15 * ps.freshness_score
-    } AS score
+    ) AS score
 FROM projects p
 JOIN project_stats ps ON p.project_id = ps.project_id
 WHERE
@@ -147,12 +148,12 @@ SELECT
     p.like_count,
     p.difficulty,
     p.created_at,
-    {
+    (
         0.40 * ps.activity_score +
         0.30 * ps.bug_enhancement_issues_count +
         0.20 * ps.need_score +
         0.10 * ps.balance_score
-    } AS score
+    ) AS score
 FROM projects p
 JOIN project_stats ps ON p.project_id = ps.project_id
 WHERE
