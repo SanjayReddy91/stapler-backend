@@ -1,7 +1,7 @@
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use sqlx::prelude::FromRow;
 use validator_derive::Validate;
-use chrono::{DateTime, Utc};
 
 #[derive(Debug, Deserialize, Validate)]
 pub struct CreateProjectRequest {
@@ -16,7 +16,7 @@ pub struct CreateProjectRequest {
     pub difficulty: Difficulty,
 }
 
-#[derive(Serialize, Deserialize, Debug, sqlx::Type)]
+#[derive(Serialize, Deserialize, Debug, sqlx::Type, Clone)]
 #[sqlx(type_name = "TEXT")]
 pub enum Difficulty {
     Beginner,
@@ -79,13 +79,14 @@ pub struct GetProjectResponse {
     pub updated_at: DateTime<Utc>,
 }
 
-#[derive(Serialize, Debug, FromRow)]
+#[derive(Serialize, Debug, FromRow, Clone)]
 pub struct ProjectSummary {
     pub project_id: String,
     pub project_name: String,
     pub tags: Vec<String>,
     pub like_count: i32,
     pub difficulty: Difficulty,
+    pub repo_link: String,
     pub created_at: DateTime<Utc>,
 }
 
@@ -100,4 +101,26 @@ pub struct ListProjectsRequest {
 #[derive(Serialize, Debug)]
 pub struct ListProjectsResponse {
     pub projects: Vec<ProjectSummary>,
+}
+
+#[derive(Debug)]
+pub struct ProjectStatsFromGithub {
+    pub project_id: String,
+    pub commit_count_30d: i32,
+    pub open_issue_count: i32,
+    pub good_first_issues_count: i32,
+    pub bug_enhancement_issues_count: i32,
+    pub unassigned_issues_count: i32,
+    pub active_contributors_count_30d: i32,
+    pub has_readme: bool,
+    pub has_contributing_md: bool,
+    pub has_setup_instructions: bool,
+    pub days_since_created: i32,
+    pub days_since_last_activity: i32,
+    pub mentors_backed_count: i32,
+    pub freshness_score: f32, // Derived Attributes
+    pub activity_score: f32,  // Derived Attributes
+    pub balance_score: f32,   // Derived Attributes
+    pub need_score: f32,      // Derived Attributes
+    pub clarity_score: f32,   // Derived Attributes
 }
