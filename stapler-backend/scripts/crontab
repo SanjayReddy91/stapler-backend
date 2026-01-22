@@ -1,0 +1,3 @@
+0 */2 * * * </<pwd>/stapler-backend/stapler-backend/scripts/update_stats.sh>
+# Runs every 2 hours.
+# save in crontab file.

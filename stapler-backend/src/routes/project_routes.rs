@@ -18,8 +18,5 @@ pub fn project_routes() -> Router<AppState> {
         .route("/", post(create_project).get(list_projects))
         .route("/:project_id", get(get_project))
         .route("/:project_id/actions/like", post(like_project))
-        .route(
-            "/internal/projects/actions/updateStats",
-            post(update_project_stats),
-        )
+        .route("/internal/actions/updateStats", post(update_project_stats))
 }

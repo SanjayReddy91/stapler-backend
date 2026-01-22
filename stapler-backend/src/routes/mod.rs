@@ -1,5 +1,6 @@
 pub mod api;
 pub mod idea_routes;
+pub mod internal_routes;
 pub mod project_routes;
 pub mod user_routes;
 
