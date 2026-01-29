@@ -73,7 +73,6 @@ impl ProjectService {
             description: project.description,
             tags: project.tags,
             user_id: project.user_id,
-            like_count: project.like_count,
             difficulty: project.difficulty,
             created_at: project.created_at,
             updated_at: project.updated_at,
@@ -95,20 +94,6 @@ impl ProjectService {
                 })?;
 
         Ok(ListProjectsResponse { projects })
-    }
-
-    pub async fn like_project(
-        pool: &PgPool,
-        user_id: &str,
-        project_id: &str,
-    ) -> Result<(), ApiError> {
-        ProjectRepository::like_project(pool, user_id, project_id)
-            .await
-            .map_err(|e| {
-                tracing::error!("Database error: {}", e);
-                ApiError::InternalServerError
-            })?;
-        Ok(())
     }
 
     ///

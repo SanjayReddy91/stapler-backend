@@ -15,7 +15,6 @@ CREATE TABLE IF NOT EXISTS projects (
     tags TEXT[] NOT NULL,
     difficulty TEXT NOT NULL,
     user_id VARCHAR(255) NOT NULL REFERENCES users(user_id),
-    like_count INTEGER DEFAULT 0 NOT NULL,
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL
 );
@@ -32,14 +31,6 @@ CREATE TABLE IF NOT EXISTS ideas (
     difficulty TEXT NOT NULL,
     created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
     updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS project_likes (
-    like_id SERIAL PRIMARY KEY,
-    user_id VARCHAR(255) NOT NULL REFERENCES users(user_id),
-    project_id VARCHAR(255) NOT NULL REFERENCES projects(project_id),
-    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    UNIQUE (user_id, project_id)
 );
 
 CREATE TABLE IF NOT EXISTS idea_likes (
@@ -81,7 +72,6 @@ SELECT
     p.project_id,
     p.project_name,
     p.tags,
-    p.like_count,
     p.difficulty,
     p.created_at,
     (
@@ -103,7 +93,6 @@ SELECT
     p.project_id,
     p.project_name,
     p.tags,
-    p.like_count,
     p.difficulty,
     p.created_at,
     (
@@ -123,7 +112,6 @@ SELECT
     p.project_id,
     p.project_name,
     p.tags,
-    p.like_count,
     p.difficulty,
     p.created_at,
     (
@@ -145,7 +133,6 @@ SELECT
     p.project_id,
     p.project_name,
     p.tags,
-    p.like_count,
     p.difficulty,
     p.created_at,
     (
@@ -167,7 +154,6 @@ SELECT
     p.project_id,
     p.project_name,
     p.tags,
-    p.like_count,
     p.difficulty,
     p.created_at,
     ps.freshness_score * ((RANDOM() * 0.4) + 0.8) AS score -- Adding slight randomness to freshness score

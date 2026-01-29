@@ -18,7 +18,7 @@ impl ProjectRepository {
             r#"
             INSERT INTO projects (project_id, user_id, project_name, repo_link, description, tags, difficulty)
             VALUES ($1, $2, $3, $4, $5, $6, $7)
-            RETURNING project_id, project_name, repo_link, description, tags, user_id, like_count, difficulty, created_at, updated_at
+            RETURNING project_id, project_name, repo_link, description, tags, user_id, difficulty, created_at, updated_at
             "#
         )
         .bind(project_id)
@@ -38,7 +38,7 @@ impl ProjectRepository {
     ) -> Result<Option<Project>, sqlx::Error> {
         let project = sqlx::query_as::<_, Project>(
             r#"
-            SELECT project_id, project_name, repo_link, description, tags, user_id, like_count, difficulty, created_at, updated_at
+            SELECT project_id, project_name, repo_link, description, tags, user_id, difficulty, created_at, updated_at
             FROM projects
             WHERE project_id = $1
             "#
@@ -58,9 +58,9 @@ impl ProjectRepository {
     ) -> Result<Vec<ProjectSummary>, sqlx::Error> {
         let projects = match (cursor_created_at, cursor_project_id) {
             (Some(created_at), Some(project_id)) => {
-                sqlx::query_as::<_,ProjectSummary>(
+                sqlx::query_as::<_, ProjectSummary>(
                     r#"
-                    SELECT project_id, project_name, tags, like_count, difficulty, repo_link, created_at
+                    SELECT project_id, project_name, tags, difficulty, repo_link, created_at
                     FROM projects
                     WHERE (created_at, project_id) < ($1, $2)
                     ORDER BY created_at DESC, project_id DESC
@@ -74,9 +74,9 @@ impl ProjectRepository {
                 .await?
             }
             _ => {
-                sqlx::query_as::<_,ProjectSummary>(
+                sqlx::query_as::<_, ProjectSummary>(
                     r#"
-                    SELECT project_id, project_name, tags, like_count, difficulty, repo_link, created_at
+                    SELECT project_id, project_name, tags, difficulty, repo_link, created_at
                     FROM projects
                     ORDER BY created_at DESC, project_id DESC
                     LIMIT $1
@@ -88,41 +88,6 @@ impl ProjectRepository {
             }
         };
         Ok(projects)
-    }
-
-    pub async fn like_project(
-        pool: &PgPool,
-        user_id: &str,
-        project_id: &str,
-    ) -> Result<(), sqlx::Error> {
-        // Start a transaction
-        let mut tx = pool.begin().await?;
-
-        // Attempt to insert a like
-        let result = sqlx::query(
-            r#"
-            INSERT INTO project_likes (user_id, project_id)
-            VALUES ($1, $2)
-            ON CONFLICT (user_id, project_id) DO NOTHING
-            "#,
-        )
-        .bind(user_id)
-        .bind(project_id)
-        .execute(&mut *tx)
-        .await?;
-
-        let was_inserted = result.rows_affected() > 0;
-
-        // If a new like was inserted, increment the project's like count
-        if was_inserted {
-            sqlx::query("UPDATE projects SET like_count = like_count + 1 WHERE project_id = $1")
-                .bind(project_id)
-                .execute(&mut *tx)
-                .await?;
-        }
-
-        tx.commit().await?;
-        Ok(())
     }
 
     pub async fn insert_project_stats(

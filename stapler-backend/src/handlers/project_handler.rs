@@ -64,19 +64,6 @@ pub async fn list_projects(
     Ok(Json(ApiResponse::success(projects_page)))
 }
 
-pub async fn like_project(
-    State(state): State<AppState>,
-    Extension(user_id): Extension<String>,
-    Path(project_id): Path<String>,
-) -> Result<Json<ApiResponse<()>>, ApiError> {
-    tracing::info!("liking project from like_project...");
-
-    ProjectService::like_project(&state.pool, &user_id, &project_id).await?;
-    tracing::info!("liked project from database");
-
-    Ok(Json(ApiResponse::success(())))
-}
-
 pub async fn update_project_stats(
     State(state): State<AppState>,
 ) -> Result<Json<ApiResponse<()>>, ApiError> {
