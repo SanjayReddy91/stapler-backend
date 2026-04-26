@@ -1,0 +1,384 @@
+(venv) PS C:\Users\HP\Desktop\Code-Summarizer> python main.py C:\Users\HP\Desktop\stapler-backend
+[2026-04-26 15:30:59] [INFO    ] [config              ] Config loaded from C:\Users\HP\Desktop\Code-Summarizer\config.yaml
+[2026-04-26 15:30:59] [INFO    ] [config              ] Output dir: .summaries
+[2026-04-26 15:30:59] [INFO    ] [config              ] Excluded patterns: 10
+[2026-04-26 15:30:59] [INFO    ] [config              ] Supported extensions: 20
+[2026-04-26 15:30:59] [INFO    ] [config              ] Context reserve ratio: 30%
+[2026-04-26 15:30:59] [INFO    ] [__main__            ] Starting Code Summarizer
+[2026-04-26 15:30:59] [INFO    ] [__main__            ] Repo: C:\Users\HP\Desktop\stapler-backend
+[2026-04-26 15:31:00] [INFO    ] [httpx               ] HTTP Request: GET https://integrate.api.nvidia.com/v1/models "HTTP/1.1 200 OK"
+[2026-04-26 15:31:00] [WARNING ] [llm                 ] Model 'minimaxai/minimax-m2.5' not found in /models response — using default context window of 8192
+[2026-04-26 15:31:00] [INFO    ] [llm                 ] Model: minimaxai/minimax-m2.5
+[2026-04-26 15:31:00] [INFO    ] [llm                 ] Context window: 8192 tokens
+[2026-04-26 15:31:00] [WARNING ] [file_utils          ] Folder excluded: C:\Users\HP\Desktop\stapler-backend\.git
+[2026-04-26 15:31:00] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\.gitignore
+[2026-04-26 15:31:00] [WARNING ] [file_utils          ] Folder excluded: C:\Users\HP\Desktop\stapler-backend\.summaries
+[2026-04-26 15:31:00] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\README.md
+[2026-04-26 15:31:00] [INFO    ] [file_utils          ] Found folder: C:\Users\HP\Desktop\stapler-backend\stapler-backend
+[2026-04-26 15:31:00] [WARNING ] [file_utils          ] Skipping unsupported file type: C:\Users\HP\Desktop\stapler-backend\.gitignore
+[2026-04-26 15:31:00] [INFO    ] [file_utils          ] Doc file: C:\Users\HP\Desktop\stapler-backend\README.md
+[2026-04-26 15:31:00] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\README.md (161 chars)
+[2026-04-26 15:31:00] [INFO    ] [__main__            ] Root context built (313 chars)
+[2026-04-26 15:31:00] [INFO    ] [traversal           ] Entering: C:\Users\HP\Desktop\stapler-backend
+[2026-04-26 15:31:00] [WARNING ] [file_utils          ] Folder excluded: C:\Users\HP\Desktop\stapler-backend\.git
+[2026-04-26 15:31:00] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\.gitignore
+[2026-04-26 15:31:00] [WARNING ] [file_utils          ] Folder excluded: C:\Users\HP\Desktop\stapler-backend\.summaries
+[2026-04-26 15:31:00] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\README.md
+[2026-04-26 15:31:00] [INFO    ] [file_utils          ] Found folder: C:\Users\HP\Desktop\stapler-backend\stapler-backend
+[2026-04-26 15:31:00] [WARNING ] [file_utils          ] Skipping unsupported file type: C:\Users\HP\Desktop\stapler-backend\.gitignore
+[2026-04-26 15:31:00] [INFO    ] [file_utils          ] Doc file: C:\Users\HP\Desktop\stapler-backend\README.md
+[2026-04-26 15:31:00] [INFO    ] [traversal           ] Found 0 code files, 1 doc files, 1 subfolders in C:\Users\HP\Desktop\stapler-backend
+[2026-04-26 15:31:00] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\README.md (161 chars)
+[2026-04-26 15:31:00] [INFO    ] [traversal           ] No code files found in C:\Users\HP\Desktop\stapler-backend
+[2026-04-26 15:31:00] [INFO    ] [summarizer          ] Generating scope hint for folder: stapler-backend
+[2026-04-26 15:31:00] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~123
+[2026-04-26 15:31:34] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:31:34] [INFO    ] [traversal           ] Recursing into: C:\Users\HP\Desktop\stapler-backend\stapler-backend
+[2026-04-26 15:31:34] [INFO    ] [traversal           ] Entering: C:\Users\HP\Desktop\stapler-backend\stapler-backend
+[2026-04-26 15:31:34] [WARNING ] [file_utils          ] File excluded: C:\Users\HP\Desktop\stapler-backend\stapler-backend\.env
+[2026-04-26 15:31:34] [WARNING ] [file_utils          ] File excluded: C:\Users\HP\Desktop\stapler-backend\stapler-backend\Cargo.lock
+[2026-04-26 15:31:34] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\Cargo.toml
+[2026-04-26 15:31:34] [INFO    ] [file_utils          ] Found folder: C:\Users\HP\Desktop\stapler-backend\stapler-backend\migrations
+[2026-04-26 15:31:34] [INFO    ] [file_utils          ] Found folder: C:\Users\HP\Desktop\stapler-backend\stapler-backend\scripts
+[2026-04-26 15:31:34] [INFO    ] [file_utils          ] Found folder: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src
+[2026-04-26 15:31:34] [INFO    ] [traversal           ] Found 1 code files, 0 doc files, 3 subfolders in C:\Users\HP\Desktop\stapler-backend\stapler-backend
+[2026-04-26 15:31:34] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\Cargo.toml (784 chars)
+[2026-04-26 15:31:34] [INFO    ] [llm                 ] Context check: 380 estimated tokens vs 5734 limit
+[2026-04-26 15:31:34] [INFO    ] [summarizer          ] Summarizing 1 files in a single call
+[2026-04-26 15:31:34] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~571
+[2026-04-26 15:32:11] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:32:11] [INFO    ] [traversal           ] File summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend
+[2026-04-26 15:32:11] [INFO    ] [summarizer          ] Generating scope hint for folder: stapler-backend
+[2026-04-26 15:32:11] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~209
+[2026-04-26 15:32:16] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:32:16] [INFO    ] [traversal           ] Recursing into: C:\Users\HP\Desktop\stapler-backend\stapler-backend\migrations
+[2026-04-26 15:32:16] [INFO    ] [traversal           ] Entering: C:\Users\HP\Desktop\stapler-backend\stapler-backend\migrations
+[2026-04-26 15:32:16] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\migrations\00001_create_users_table.sql
+[2026-04-26 15:32:16] [INFO    ] [traversal           ] Found 1 code files, 0 doc files, 0 subfolders in C:\Users\HP\Desktop\stapler-backend\stapler-backend\migrations
+[2026-04-26 15:32:16] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\migrations\00001_create_users_table.sql (5952 chars)
+[2026-04-26 15:32:16] [INFO    ] [llm                 ] Context check: 1635 estimated tokens vs 5734 limit
+[2026-04-26 15:32:16] [INFO    ] [summarizer          ] Summarizing 1 files in a single call
+[2026-04-26 15:32:16] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~1826
+[2026-04-26 15:32:30] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:32:30] [INFO    ] [traversal           ] File summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\migrations
+[2026-04-26 15:32:30] [INFO    ] [summarizer          ] Generating scope hint for folder: migrations
+[2026-04-26 15:32:30] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~161
+[2026-04-26 15:32:39] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:32:39] [INFO    ] [summarizer          ] Generating final summary for: migrations (0 child summaries)
+[2026-04-26 15:32:39] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~656
+[2026-04-26 15:32:49] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:32:49] [INFO    ] [traversal           ] Final summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\migrations
+[2026-04-26 15:32:49] [INFO    ] [writer              ] Summary written: C:\Users\HP\Desktop\stapler-backend\.summaries\stapler-backend\migrations\summary.md
+[2026-04-26 15:32:49] [INFO    ] [traversal           ] Summary written for C:\Users\HP\Desktop\stapler-backend\stapler-backend\migrations
+[2026-04-26 15:32:49] [INFO    ] [traversal           ] Recursing into: C:\Users\HP\Desktop\stapler-backend\stapler-backend\scripts
+[2026-04-26 15:32:49] [INFO    ] [traversal           ] Entering: C:\Users\HP\Desktop\stapler-backend\stapler-backend\scripts
+[2026-04-26 15:32:49] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\scripts\crontab
+[2026-04-26 15:32:49] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\scripts\update_stats.sh
+[2026-04-26 15:32:49] [WARNING ] [file_utils          ] Skipping unsupported file type: C:\Users\HP\Desktop\stapler-backend\stapler-backend\scripts\crontab
+[2026-04-26 15:32:49] [INFO    ] [traversal           ] Found 1 code files, 0 doc files, 0 subfolders in C:\Users\HP\Desktop\stapler-backend\stapler-backend\scripts
+[2026-04-26 15:32:49] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\scripts\update_stats.sh (958 chars)
+[2026-04-26 15:32:49] [INFO    ] [llm                 ] Context check: 383 estimated tokens vs 5734 limit
+[2026-04-26 15:32:49] [INFO    ] [summarizer          ] Summarizing 1 files in a single call
+[2026-04-26 15:32:49] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~573
+[2026-04-26 15:32:55] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:32:55] [INFO    ] [traversal           ] File summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\scripts
+[2026-04-26 15:32:55] [INFO    ] [summarizer          ] Generating scope hint for folder: scripts
+[2026-04-26 15:32:55] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~157
+[2026-04-26 15:32:59] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:32:59] [INFO    ] [summarizer          ] Generating final summary for: scripts (0 child summaries)
+[2026-04-26 15:32:59] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~560
+[2026-04-26 15:33:20] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:33:20] [INFO    ] [traversal           ] Final summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\scripts
+[2026-04-26 15:33:20] [INFO    ] [writer              ] Summary written: C:\Users\HP\Desktop\stapler-backend\.summaries\stapler-backend\scripts\summary.md
+[2026-04-26 15:33:20] [INFO    ] [traversal           ] Summary written for C:\Users\HP\Desktop\stapler-backend\stapler-backend\scripts
+[2026-04-26 15:33:20] [INFO    ] [traversal           ] Recursing into: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src
+[2026-04-26 15:33:20] [INFO    ] [traversal           ] Entering: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src
+[2026-04-26 15:33:20] [INFO    ] [file_utils          ] Found folder: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\config
+[2026-04-26 15:33:20] [INFO    ] [file_utils          ] Found folder: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db
+[2026-04-26 15:33:20] [INFO    ] [file_utils          ] Found folder: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\errors
+[2026-04-26 15:33:20] [INFO    ] [file_utils          ] Found folder: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\handlers
+[2026-04-26 15:33:20] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\lib.rs
+[2026-04-26 15:33:20] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\main.rs
+[2026-04-26 15:33:20] [INFO    ] [file_utils          ] Found folder: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\middleware
+[2026-04-26 15:33:20] [INFO    ] [file_utils          ] Found folder: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models
+[2026-04-26 15:33:20] [INFO    ] [file_utils          ] Found folder: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes
+[2026-04-26 15:33:20] [INFO    ] [file_utils          ] Found folder: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\services
+[2026-04-26 15:33:20] [INFO    ] [file_utils          ] Found folder: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\utils
+[2026-04-26 15:33:20] [INFO    ] [traversal           ] Found 2 code files, 0 doc files, 9 subfolders in C:\Users\HP\Desktop\stapler-backend\stapler-backend\src
+[2026-04-26 15:33:20] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\lib.rs (0 chars)
+[2026-04-26 15:33:20] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\main.rs (1602 chars)
+[2026-04-26 15:33:20] [INFO    ] [llm                 ] Context check: 560 estimated tokens vs 5734 limit
+[2026-04-26 15:33:20] [INFO    ] [summarizer          ] Summarizing 2 files in a single call
+[2026-04-26 15:33:20] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~751
+[2026-04-26 15:34:07] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:34:07] [INFO    ] [traversal           ] File summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src
+[2026-04-26 15:34:07] [INFO    ] [summarizer          ] Generating scope hint for folder: src
+[2026-04-26 15:34:07] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~180
+[2026-04-26 15:34:12] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:34:12] [INFO    ] [traversal           ] Recursing into: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\config
+[2026-04-26 15:34:12] [INFO    ] [traversal           ] Entering: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\config
+[2026-04-26 15:34:12] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\config\mod.rs
+[2026-04-26 15:34:12] [INFO    ] [traversal           ] Found 1 code files, 0 doc files, 0 subfolders in C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\config
+[2026-04-26 15:34:12] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\config\mod.rs (800 chars)
+[2026-04-26 15:34:12] [INFO    ] [llm                 ] Context check: 373 estimated tokens vs 5734 limit
+[2026-04-26 15:34:12] [INFO    ] [summarizer          ] Summarizing 1 files in a single call
+[2026-04-26 15:34:12] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~564
+[2026-04-26 15:35:02] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:35:02] [INFO    ] [traversal           ] File summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\config
+[2026-04-26 15:35:02] [INFO    ] [summarizer          ] Generating scope hint for folder: config
+[2026-04-26 15:35:02] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~187
+[2026-04-26 15:35:06] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:35:06] [INFO    ] [summarizer          ] Generating final summary for: config (0 child summaries)
+[2026-04-26 15:35:06] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~562
+[2026-04-26 15:36:43] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:36:43] [INFO    ] [traversal           ] Final summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\config
+[2026-04-26 15:36:43] [INFO    ] [writer              ] Summary written: C:\Users\HP\Desktop\stapler-backend\.summaries\stapler-backend\src\config\summary.md
+[2026-04-26 15:36:43] [INFO    ] [traversal           ] Summary written for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\config
+[2026-04-26 15:36:43] [INFO    ] [traversal           ] Recursing into: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db
+[2026-04-26 15:36:43] [INFO    ] [traversal           ] Entering: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db
+[2026-04-26 15:36:43] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\mod.rs
+[2026-04-26 15:36:43] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\pool.rs
+[2026-04-26 15:36:43] [INFO    ] [file_utils          ] Found folder: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\repositories
+[2026-04-26 15:36:43] [INFO    ] [traversal           ] Found 2 code files, 0 doc files, 1 subfolders in C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db
+[2026-04-26 15:36:43] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\mod.rs (35 chars)
+[2026-04-26 15:36:43] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\pool.rs (814 chars)
+[2026-04-26 15:36:43] [INFO    ] [llm                 ] Context check: 405 estimated tokens vs 5734 limit
+[2026-04-26 15:36:43] [INFO    ] [summarizer          ] Summarizing 2 files in a single call
+[2026-04-26 15:36:43] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~596
+[2026-04-26 15:36:51] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:36:51] [INFO    ] [traversal           ] File summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db
+[2026-04-26 15:36:51] [INFO    ] [summarizer          ] Generating scope hint for folder: db
+[2026-04-26 15:36:51] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~191
+[2026-04-26 15:37:00] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:37:00] [INFO    ] [traversal           ] Recursing into: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\repositories
+[2026-04-26 15:37:00] [INFO    ] [traversal           ] Entering: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\repositories
+[2026-04-26 15:37:00] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\repositories\idea_repository.rs
+[2026-04-26 15:37:00] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\repositories\mod.rs
+[2026-04-26 15:37:00] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\repositories\project_repository.rs
+[2026-04-26 15:37:00] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\repositories\user_repository.rs
+[2026-04-26 15:37:00] [INFO    ] [traversal           ] Found 4 code files, 0 doc files, 0 subfolders in C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\repositories
+[2026-04-26 15:37:00] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\repositories\idea_repository.rs (4577 chars)
+[2026-04-26 15:37:00] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\repositories\mod.rs (77 chars)
+[2026-04-26 15:37:00] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\repositories\project_repository.rs (8399 chars)
+[2026-04-26 15:37:00] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\repositories\user_repository.rs (1452 chars)
+[2026-04-26 15:37:00] [INFO    ] [llm                 ] Context check: 3880 estimated tokens vs 5734 limit
+[2026-04-26 15:37:00] [INFO    ] [summarizer          ] Summarizing 4 files in a single call
+[2026-04-26 15:37:00] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~4070
+[2026-04-26 15:37:09] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:37:09] [INFO    ] [traversal           ] File summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\repositories
+[2026-04-26 15:37:09] [INFO    ] [summarizer          ] Generating scope hint for folder: repositories
+[2026-04-26 15:37:09] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~203
+[2026-04-26 15:37:12] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:37:12] [INFO    ] [summarizer          ] Generating final summary for: repositories (0 child summaries)
+[2026-04-26 15:37:12] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~597
+[2026-04-26 15:37:20] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:37:20] [INFO    ] [traversal           ] Final summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\repositories
+[2026-04-26 15:37:20] [INFO    ] [writer              ] Summary written: C:\Users\HP\Desktop\stapler-backend\.summaries\stapler-backend\src\db\repositories\summary.md
+[2026-04-26 15:37:20] [INFO    ] [traversal           ] Summary written for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db\repositories
+[2026-04-26 15:37:20] [INFO    ] [summarizer          ] Generating final summary for: db (1 child summaries)
+[2026-04-26 15:37:20] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~812
+[2026-04-26 15:42:22] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 504 Gateway Timeout"
+[2026-04-26 15:42:22] [INFO    ] [openai._base_client ] Retrying request to /chat/completions in 0.455574 seconds
+[2026-04-26 15:43:28] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:43:28] [INFO    ] [traversal           ] Final summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db
+[2026-04-26 15:43:28] [INFO    ] [writer              ] Summary written: C:\Users\HP\Desktop\stapler-backend\.summaries\stapler-backend\src\db\summary.md
+[2026-04-26 15:43:28] [INFO    ] [traversal           ] Summary written for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\db
+[2026-04-26 15:43:28] [INFO    ] [traversal           ] Recursing into: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\errors
+[2026-04-26 15:43:28] [INFO    ] [traversal           ] Entering: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\errors
+[2026-04-26 15:43:28] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\errors\api_error.rs
+[2026-04-26 15:43:28] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\errors\mod.rs
+[2026-04-26 15:43:28] [INFO    ] [traversal           ] Found 2 code files, 0 doc files, 0 subfolders in C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\errors
+[2026-04-26 15:43:28] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\errors\api_error.rs (1205 chars)
+[2026-04-26 15:43:28] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\errors\mod.rs (47 chars)
+[2026-04-26 15:43:28] [INFO    ] [llm                 ] Context check: 510 estimated tokens vs 5734 limit
+[2026-04-26 15:43:28] [INFO    ] [summarizer          ] Summarizing 2 files in a single call
+[2026-04-26 15:43:28] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~700
+[2026-04-26 15:43:41] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:43:41] [INFO    ] [traversal           ] File summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\errors
+[2026-04-26 15:43:41] [INFO    ] [summarizer          ] Generating scope hint for folder: errors
+[2026-04-26 15:43:41] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~191
+[2026-04-26 15:43:50] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:43:50] [INFO    ] [summarizer          ] Generating final summary for: errors (0 child summaries)
+[2026-04-26 15:43:50] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~482
+[2026-04-26 15:43:59] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:43:59] [INFO    ] [traversal           ] Final summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\errors
+[2026-04-26 15:43:59] [INFO    ] [writer              ] Summary written: C:\Users\HP\Desktop\stapler-backend\.summaries\stapler-backend\src\errors\summary.md
+[2026-04-26 15:43:59] [INFO    ] [traversal           ] Summary written for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\errors
+[2026-04-26 15:43:59] [INFO    ] [traversal           ] Recursing into: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\handlers
+[2026-04-26 15:43:59] [INFO    ] [traversal           ] Entering: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\handlers
+[2026-04-26 15:43:59] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\handlers\idea_handler.rs
+[2026-04-26 15:43:59] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\handlers\mod.rs
+[2026-04-26 15:43:59] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\handlers\project_handler.rs
+[2026-04-26 15:43:59] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\handlers\user_handler.rs
+[2026-04-26 15:43:59] [INFO    ] [traversal           ] Found 4 code files, 0 doc files, 0 subfolders in C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\handlers
+[2026-04-26 15:43:59] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\handlers\idea_handler.rs (2833 chars)
+[2026-04-26 15:43:59] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\handlers\mod.rs (68 chars)
+[2026-04-26 15:43:59] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\handlers\project_handler.rs (2450 chars)
+[2026-04-26 15:43:59] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\handlers\user_handler.rs (1614 chars)
+[2026-04-26 15:43:59] [INFO    ] [llm                 ] Context check: 1988 estimated tokens vs 5734 limit
+[2026-04-26 15:43:59] [INFO    ] [summarizer          ] Summarizing 4 files in a single call
+[2026-04-26 15:43:59] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~2179
+[2026-04-26 15:44:09] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:44:09] [INFO    ] [traversal           ] File summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\handlers
+[2026-04-26 15:44:09] [INFO    ] [summarizer          ] Generating scope hint for folder: handlers
+[2026-04-26 15:44:09] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~203
+[2026-04-26 15:46:22] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:46:22] [INFO    ] [summarizer          ] Generating final summary for: handlers (0 child summaries)
+[2026-04-26 15:46:22] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~521
+[2026-04-26 15:46:34] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:46:34] [INFO    ] [traversal           ] Final summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\handlers
+[2026-04-26 15:46:34] [INFO    ] [writer              ] Summary written: C:\Users\HP\Desktop\stapler-backend\.summaries\stapler-backend\src\handlers\summary.md
+[2026-04-26 15:46:34] [INFO    ] [traversal           ] Summary written for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\handlers
+[2026-04-26 15:46:34] [INFO    ] [traversal           ] Recursing into: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\middleware
+[2026-04-26 15:46:34] [INFO    ] [traversal           ] Entering: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\middleware
+[2026-04-26 15:46:34] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\middleware\auth_middleware.rs
+[2026-04-26 15:46:34] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\middleware\mod.rs
+[2026-04-26 15:46:34] [INFO    ] [traversal           ] Found 2 code files, 0 doc files, 0 subfolders in C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\middleware
+[2026-04-26 15:46:34] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\middleware\auth_middleware.rs (859 chars)
+[2026-04-26 15:46:34] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\middleware\mod.rs (24 chars)
+[2026-04-26 15:46:34] [INFO    ] [llm                 ] Context check: 421 estimated tokens vs 5734 limit
+[2026-04-26 15:46:34] [INFO    ] [summarizer          ] Summarizing 2 files in a single call
+[2026-04-26 15:46:34] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~611
+[2026-04-26 15:51:36] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 504 Gateway Timeout"
+[2026-04-26 15:51:36] [INFO    ] [openai._base_client ] Retrying request to /chat/completions in 0.383039 seconds
+[2026-04-26 15:56:38] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 504 Gateway Timeout"
+[2026-04-26 15:56:38] [INFO    ] [openai._base_client ] Retrying request to /chat/completions in 0.821218 seconds
+[2026-04-26 15:57:59] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:57:59] [INFO    ] [traversal           ] File summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\middleware
+[2026-04-26 15:57:59] [INFO    ] [summarizer          ] Generating scope hint for folder: middleware
+[2026-04-26 15:57:59] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~194
+[2026-04-26 15:59:10] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 15:59:10] [INFO    ] [summarizer          ] Generating final summary for: middleware (0 child summaries)
+[2026-04-26 15:59:10] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~410
+[2026-04-26 16:00:33] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 16:00:33] [INFO    ] [traversal           ] Final summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\middleware
+[2026-04-26 16:00:33] [INFO    ] [writer              ] Summary written: C:\Users\HP\Desktop\stapler-backend\.summaries\stapler-backend\src\middleware\summary.md
+[2026-04-26 16:00:33] [INFO    ] [traversal           ] Summary written for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\middleware
+[2026-04-26 16:00:33] [INFO    ] [traversal           ] Recursing into: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models
+[2026-04-26 16:00:33] [INFO    ] [traversal           ] Entering: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models
+[2026-04-26 16:00:33] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models\common.rs
+[2026-04-26 16:00:33] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models\idea.rs
+[2026-04-26 16:00:33] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models\mod.rs
+[2026-04-26 16:00:33] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models\project.rs
+[2026-04-26 16:00:33] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models\user.rs
+[2026-04-26 16:00:33] [INFO    ] [traversal           ] Found 5 code files, 0 doc files, 0 subfolders in C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models
+[2026-04-26 16:00:33] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models\common.rs (506 chars)
+[2026-04-26 16:00:33] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models\idea.rs (2909 chars)
+[2026-04-26 16:00:33] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models\mod.rs (60 chars)
+[2026-04-26 16:00:33] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models\project.rs (3406 chars)
+[2026-04-26 16:00:33] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models\user.rs (1329 chars)
+[2026-04-26 16:00:33] [INFO    ] [llm                 ] Context check: 2314 estimated tokens vs 5734 limit
+[2026-04-26 16:00:33] [INFO    ] [summarizer          ] Summarizing 5 files in a single call
+[2026-04-26 16:00:33] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~2505
+[2026-04-26 16:03:00] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 16:03:00] [INFO    ] [traversal           ] File summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models
+[2026-04-26 16:03:00] [INFO    ] [summarizer          ] Generating scope hint for folder: models
+[2026-04-26 16:03:00] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~200
+[2026-04-26 16:03:56] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 16:03:56] [INFO    ] [summarizer          ] Generating final summary for: models (0 child summaries)
+[2026-04-26 16:03:56] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~611
+[2026-04-26 16:04:22] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 16:04:22] [INFO    ] [traversal           ] Final summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models
+[2026-04-26 16:04:22] [INFO    ] [writer              ] Summary written: C:\Users\HP\Desktop\stapler-backend\.summaries\stapler-backend\src\models\summary.md
+[2026-04-26 16:04:22] [INFO    ] [traversal           ] Summary written for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\models
+[2026-04-26 16:04:22] [INFO    ] [traversal           ] Recursing into: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes
+[2026-04-26 16:04:22] [INFO    ] [traversal           ] Entering: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes
+[2026-04-26 16:04:22] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes\api.rs
+[2026-04-26 16:04:22] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes\idea_routes.rs
+[2026-04-26 16:04:22] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes\internal_routes.rs
+[2026-04-26 16:04:22] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes\mod.rs
+[2026-04-26 16:04:22] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes\project_routes.rs
+[2026-04-26 16:04:22] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes\user_routes.rs
+[2026-04-26 16:04:22] [INFO    ] [traversal           ] Found 6 code files, 0 doc files, 0 subfolders in C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes
+[2026-04-26 16:04:22] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes\api.rs (954 chars)
+[2026-04-26 16:04:22] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes\idea_routes.rs (570 chars)
+[2026-04-26 16:04:22] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes\internal_routes.rs (369 chars)
+[2026-04-26 16:04:22] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes\mod.rs (238 chars)
+[2026-04-26 16:04:22] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes\project_routes.rs (557 chars)
+[2026-04-26 16:04:22] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes\user_routes.rs (438 chars)
+[2026-04-26 16:04:22] [INFO    ] [llm                 ] Context check: 1071 estimated tokens vs 5734 limit
+[2026-04-26 16:04:22] [INFO    ] [summarizer          ] Summarizing 6 files in a single call
+[2026-04-26 16:04:22] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~1262
+[2026-04-26 16:06:04] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 16:06:04] [INFO    ] [traversal           ] File summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes
+[2026-04-26 16:06:04] [INFO    ] [summarizer          ] Generating scope hint for folder: routes
+[2026-04-26 16:06:04] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~210
+[2026-04-26 16:10:23] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 16:10:23] [INFO    ] [summarizer          ] Generating final summary for: routes (0 child summaries)
+[2026-04-26 16:10:23] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~496
+[2026-04-26 16:10:53] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 16:10:53] [INFO    ] [traversal           ] Final summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes
+[2026-04-26 16:10:53] [INFO    ] [writer              ] Summary written: C:\Users\HP\Desktop\stapler-backend\.summaries\stapler-backend\src\routes\summary.md
+[2026-04-26 16:10:53] [INFO    ] [traversal           ] Summary written for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\routes
+[2026-04-26 16:10:53] [INFO    ] [traversal           ] Recursing into: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\services
+[2026-04-26 16:10:53] [INFO    ] [traversal           ] Entering: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\services
+[2026-04-26 16:10:53] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\services\idea_service.rs
+[2026-04-26 16:10:53] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\services\mod.rs
+[2026-04-26 16:10:53] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\services\project_service.rs
+[2026-04-26 16:10:53] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\services\user_service.rs
+[2026-04-26 16:10:53] [INFO    ] [traversal           ] Found 4 code files, 0 doc files, 0 subfolders in C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\services
+[2026-04-26 16:10:53] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\services\idea_service.rs (3107 chars)
+[2026-04-26 16:10:53] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\services\mod.rs (68 chars)
+[2026-04-26 16:10:53] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\services\project_service.rs (5827 chars)
+[2026-04-26 16:10:53] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\services\user_service.rs (5530 chars)
+[2026-04-26 16:10:53] [INFO    ] [llm                 ] Context check: 3880 estimated tokens vs 5734 limit
+[2026-04-26 16:10:53] [INFO    ] [summarizer          ] Summarizing 4 files in a single call
+[2026-04-26 16:10:53] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~4071
+[2026-04-26 16:15:55] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 504 Gateway Timeout"
+[2026-04-26 16:15:55] [INFO    ] [openai._base_client ] Retrying request to /chat/completions in 0.440609 seconds
+[2026-04-26 16:16:29] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 16:16:29] [INFO    ] [traversal           ] File summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\services
+[2026-04-26 16:16:29] [INFO    ] [summarizer          ] Generating scope hint for folder: services
+[2026-04-26 16:16:29] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~203
+[2026-04-26 16:17:15] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 16:17:15] [INFO    ] [summarizer          ] Generating final summary for: services (0 child summaries)
+[2026-04-26 16:17:15] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~540
+[2026-04-26 16:17:37] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 16:17:37] [INFO    ] [traversal           ] Final summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\services
+[2026-04-26 16:17:37] [INFO    ] [writer              ] Summary written: C:\Users\HP\Desktop\stapler-backend\.summaries\stapler-backend\src\services\summary.md
+[2026-04-26 16:17:37] [INFO    ] [traversal           ] Summary written for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\services
+[2026-04-26 16:17:37] [INFO    ] [traversal           ] Recursing into: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\utils
+[2026-04-26 16:17:37] [INFO    ] [traversal           ] Entering: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\utils
+[2026-04-26 16:17:37] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\utils\id_generator.rs
+[2026-04-26 16:17:37] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\utils\mod.rs
+[2026-04-26 16:17:37] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\utils\project_stats_fetcher.rs
+[2026-04-26 16:17:37] [INFO    ] [file_utils          ] Found file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\utils\url_checker.rs
+[2026-04-26 16:17:37] [INFO    ] [traversal           ] Found 4 code files, 0 doc files, 0 subfolders in C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\utils
+[2026-04-26 16:17:38] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\utils\id_generator.rs (1164 chars)
+[2026-04-26 16:17:38] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\utils\mod.rs (74 chars)
+[2026-04-26 16:17:38] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\utils\project_stats_fetcher.rs (13046 chars)
+[2026-04-26 16:17:38] [INFO    ] [file_utils          ] Read file: C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\utils\url_checker.rs (946 chars)
+[2026-04-26 16:17:38] [INFO    ] [llm                 ] Context check: 4053 estimated tokens vs 5734 limit
+[2026-04-26 16:17:38] [INFO    ] [summarizer          ] Summarizing 4 files in a single call
+[2026-04-26 16:17:38] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~4243
+[2026-04-26 16:18:21] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 16:18:21] [INFO    ] [traversal           ] File summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\utils
+[2026-04-26 16:18:21] [INFO    ] [summarizer          ] Generating scope hint for folder: utils
+[2026-04-26 16:18:21] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~204
+[2026-04-26 16:18:33] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 16:18:33] [INFO    ] [summarizer          ] Generating final summary for: utils (0 child summaries)
+[2026-04-26 16:18:33] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~687
+[2026-04-26 16:19:11] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 16:19:11] [INFO    ] [traversal           ] Final summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\utils
+[2026-04-26 16:19:11] [INFO    ] [writer              ] Summary written: C:\Users\HP\Desktop\stapler-backend\.summaries\stapler-backend\src\utils\summary.md
+[2026-04-26 16:19:11] [INFO    ] [traversal           ] Summary written for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src\utils
+[2026-04-26 16:19:11] [INFO    ] [summarizer          ] Generating final summary for: src (9 child summaries)
+[2026-04-26 16:19:11] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~3114
+[2026-04-26 16:22:08] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 16:22:08] [INFO    ] [traversal           ] Final summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src
+[2026-04-26 16:22:08] [INFO    ] [writer              ] Summary written: C:\Users\HP\Desktop\stapler-backend\.summaries\stapler-backend\src\summary.md
+[2026-04-26 16:22:08] [INFO    ] [traversal           ] Summary written for C:\Users\HP\Desktop\stapler-backend\stapler-backend\src
+[2026-04-26 16:22:08] [INFO    ] [summarizer          ] Generating final summary for: stapler-backend (3 child summaries)
+[2026-04-26 16:22:08] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~1460
+[2026-04-26 16:26:30] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 16:26:30] [INFO    ] [traversal           ] Final summary generated for C:\Users\HP\Desktop\stapler-backend\stapler-backend
+[2026-04-26 16:26:30] [INFO    ] [writer              ] Summary written: C:\Users\HP\Desktop\stapler-backend\.summaries\stapler-backend\summary.md
+[2026-04-26 16:26:30] [INFO    ] [traversal           ] Summary written for C:\Users\HP\Desktop\stapler-backend\stapler-backend
+[2026-04-26 16:26:30] [INFO    ] [summarizer          ] Generating final summary for: stapler-backend (1 child summaries)
+[2026-04-26 16:26:30] [INFO    ] [llm                 ] LLM call — model: minimaxai/minimax-m2.5, estimated input tokens: ~669
+[2026-04-26 16:26:54] [INFO    ] [httpx               ] HTTP Request: POST https://integrate.api.nvidia.com/v1/chat/completions "HTTP/1.1 200 OK"
+[2026-04-26 16:26:54] [INFO    ] [traversal           ] Final summary generated for C:\Users\HP\Desktop\stapler-backend
+[2026-04-26 16:26:54] [INFO    ] [writer              ] Summary written: C:\Users\HP\Desktop\stapler-backend\.summaries\.\summary.md
+[2026-04-26 16:26:54] [INFO    ] [traversal           ] Summary written for C:\Users\HP\Desktop\stapler-backend
+[2026-04-26 16:26:54] [INFO    ] [__main__            ] Done. Summaries written to .summaries/
+(venv) PS C:\Users\HP\Desktop\Code-Summarizer> 
